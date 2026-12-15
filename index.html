@@ -367,7 +367,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <button class="tile" data-tool="trattamento"><span class="ic">💼</span><b>Trattamento integrativo</b><span class="desc">I 1.200 € in busta paga</span><span class="rigo">Capitolo 8</span></button>
       <button class="tile" data-tool="permille"><span class="ic">✍️</span><b>8, 5 e 2 per mille</b><span class="desc">Quanto destini, a costo zero</span><span class="rigo">Scheda 730-1</span></button>
       <div class="tools-head">Dopo l'invio: correzioni</div>
-      <button class="tile" data-tool="correzione"><span class="ic">🔧</span><b>Correzione a favore</b><span class="desc">Conviene correggere?</span><span class="rigo">Capitolo 10</span></button>
+      <button class="tile" data-tool="correzione"><span class="ic">🔧</span><b>Correzione a favore</b><span class="desc">730 integrativo: solo CAF o professionista</span><span class="rigo">Capitolo 10</span></button>
       <button class="tile" data-tool="ravvedimento"><span class="ic">⏰</span><b>Ravvedimento</b><span class="desc">Sanzione ridotta e interessi</span><span class="rigo">Capitolo 10</span></button>
     </div>
     <div class="action-row">
@@ -754,16 +754,28 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     </div>
 
     <div class="card calc-tool" id="tool-correzione" data-title="🔧 Correzione a favore: conviene?">
-      <p class="hint">Hai dimenticato una detrazione o un credito? Confronta quanto recuperi con quanto ti costa correggere (CAF, commercialista, tempo). Le correzioni a sfavore, invece, vanno fatte comunque.</p>
+      <p class="hint">Hai dimenticato una detrazione o un credito? Confronta quanto recuperi con quanto ti costa correggere. <b>Il 730 integrativo non si presenta da soli online: si presenta solo tramite un CAF o un professionista abilitato</b> ed è ammesso solo se dalla correzione risulta un <b>maggior credito</b>, un <b>minor debito</b> o un'<b>imposta invariata</b>. Se invece risulta un minor credito o un maggior debito (correzione a sfavore), il 730 integrativo non è ammesso: si usa il Modello Redditi PF integrativo, versando l'eventuale differenza con ravvedimento.</p>
       <label for="cor-tipo">Come correggeresti?</label>
-      <select id="cor-tipo">
-        <option value="integrativo">730 integrativo (termine indicativo 25 ottobre 2027, da confermare)</option>
+      <select id="cor-tipo" onchange="syncCorrezione()">
+        <option value="integrativo">730 integrativo — solo tramite CAF o professionista abilitato (termine indicativo 25 ottobre 2027, da confermare)</option>
         <option value="redditi">Modello Redditi correttivo/integrativo</option>
         <option value="anni">Dichiarazione integrativa a favore (anni successivi)</option>
       </select>
+      <label for="cor-esito">Che effetto ha la correzione sul risultato?</label>
+      <select id="cor-esito">
+        <option value="">Da verificare</option>
+        <option value="maggior-credito">Maggior credito (rimborso più alto)</option>
+        <option value="minor-debito">Minor debito (da pagare di meno)</option>
+        <option value="imposta-invariata">Imposta invariata (es. dati del sostituto da correggere)</option>
+        <option value="sfavore">A sfavore: minor credito o maggior debito</option>
+      </select>
+      <div class="cond" id="cor-canale-field">
+        <label for="cor-canale">Lo presenti tramite un CAF o un professionista abilitato?</label>
+        <select id="cor-canale"><option value="">Da verificare</option><option value="si">Sì, tramite CAF o professionista abilitato</option><option value="no">No, pensavo di farlo da solo online</option></select>
+      </div>
       <div class="grid2">
-        <div><label for="cor-beneficio">Quanto recuperi (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="cor-beneficio" placeholder="maggiore rimborso o minore imposta"></div>
-        <div><label for="cor-costo">Costo della correzione (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="cor-costo" placeholder="CAF/commercialista, 0 se fai da solo"></div>
+        <div><label for="cor-beneficio">Quanto recuperi (€) — 0 se imposta invariata</label><input type="text" inputmode="decimal" autocomplete="off" id="cor-beneficio" placeholder="maggior credito o minor debito"></div>
+        <div><label for="cor-costo">Costo della correzione (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="cor-costo" placeholder="preventivo CAF/professionista"></div>
       </div>
       <button class="btn" onclick="calcCorrezione()">Valuta se conviene correggere</button>
       <div class="result" id="res-correzione"></div>
@@ -824,6 +836,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
         <li>Detrazioni affitto per abitazione principale, giovani, studenti e trasferiti.</li>
         <li>Ravvedimento con interessi separati per anno solare (tasso legale di ciascun anno) e sanzioni distinte per violazioni prima/dal 1° settembre 2024; backup dei progressi con validazione del file e anteprima prima del ripristino.</li>
         <li>Imposte sostitutive in CU con tre strumenti autonomi e requisiti espliciti: incrementi da rinnovi contrattuali al 5% (reddito da lavoro 2025 fino a 33.000 €), maggiorazioni notturno/festivo/turni al 15% fino a 1.500 € (reddito 2025 fino a 40.000 €, esclusioni di settore), premi di produttività all'1% fino a 5.000 € (settore privato, contratto aziendale/territoriale con obiettivi misurabili, reddito 2025 fino a 80.000 €). Requisito «da verificare» = esito condizionato, mai conferma.</li>
+        <li>730 integrativo: si presenta solo tramite un CAF o un professionista abilitato, non da soli online, ed è ammesso solo con maggior credito, minor debito o imposta invariata. A sfavore (minor credito o maggior debito) si usa il Modello Redditi PF integrativo, con ravvedimento per l'eventuale versamento. Lo strumento Correzione a favore verifica effetto e canale prima di valutare la convenienza.</li>
         <li>Tutti gli strumenti citati nel libro: obbligo e convenienza, simulatore novità, imposte sostitutive in CU (5%, 15%, 1%), spese aggiuntive, confronto prima/dopo, giorni di detrazione, addizionali, donazioni, trattamento integrativo, 8-5-2 per mille, correzione a favore e ravvedimento. Ogni esito dichiara tipo (stima, controllo di coerenza o verifica orientativa), dati usati e limiti; la stessa avvertenza resta nel riepilogo esportato.</li>
       </ul>
       <h3 style="margin-top:14px">🔎 Da ricontrollare quando escono le istruzioni 2027</h3>
@@ -1848,7 +1861,7 @@ function calcConfronto(){
   if(delta>0)checks.push(['','La correzione ti ha fatto guadagnare '+eur(delta)+': da '+descr(segnoPrima)+' a '+descr(segnoDopo)+'.']);
   else if(delta<0)checks.push(['warn','La correzione ti ha fatto perdere '+eur(-delta)+': da '+descr(segnoPrima)+' a '+descr(segnoDopo)+'. Se la correzione era dovuta (reddito dimenticato, detrazione non spettante), era comunque necessaria per evitare sanzioni.']);
   else checks.push(['warn','Nessuna differenza economica: la correzione non ha cambiato il numero finale. Controlla di aver salvato le modifiche nel precompilato.']);
-  checks.push(['warn','Confronta sempre lo stesso numero: il saldo del prospetto 730-3 (rimborso o debito), non l\'imposta lorda. Se hai già inviato, per correggere usa lo strumento Correzione a favore o il 730 integrativo.']);
+  checks.push(['warn','Confronta sempre lo stesso numero: il saldo del prospetto 730-3 (rimborso o debito), non l\'imposta lorda. Se hai già inviato, usa lo strumento Correzione a favore: il 730 integrativo si presenta solo tramite CAF o professionista abilitato e solo con maggior credito, minor debito o imposta invariata; a sfavore si usa il Modello Redditi PF integrativo.']);
   show('res-confronto','<div>'+(delta>=0?'💚 Guadagno stimato dalla correzione':'🔴 Costo stimato della correzione')+'</div><div class="big">'+eur(Math.abs(delta))+'</div>'+
     '<table><tr><td>Prima</td><td>'+descr(segnoPrima)+'</td></tr>'+
     '<tr><td>Dopo</td><td>'+descr(segnoDopo)+'</td></tr>'+
@@ -2054,30 +2067,66 @@ function calcPermille(){
     refHtml('Scheda 730-1 (scelte 8, 5 e 2 per mille)','Appendici — Strumenti di consultazione'));
 }
 
+function syncCorrezione(){
+  document.getElementById('cor-canale-field').classList.toggle('on',
+    document.getElementById('cor-tipo').value==='integrativo');
+}
+syncCorrezione();
 function calcCorrezione(){
   if(!importiValidi(['cor-beneficio','cor-costo'],'res-correzione'))return;
   var beneficio=num('cor-beneficio'), costo=num('cor-costo')||0;
   var tipo=document.getElementById('cor-tipo').value;
-  if(beneficio===null||beneficio<=0)return show('res-correzione','<b>⚠ Inserisci quanto recuperi con la correzione.</b>');
+  var esito=document.getElementById('cor-esito').value;
+  var canale=document.getElementById('cor-canale').value;
+  if(esito==='sfavore'){
+    return show('res-correzione','<div>⛔ <b>Correzione a sfavore: il 730 integrativo non è ammesso</b></div>'+
+      checksHtml([
+        ['bad','Il 730 integrativo è ammesso solo con maggior credito, minor debito o imposta invariata, e si presenta solo tramite un CAF o un professionista abilitato: non da soli online e mai per un minor credito o un maggior debito.'],
+        ['warn','Per correggere a sfavore (reddito dimenticato, detrazione non spettante) usa il Modello Redditi PF integrativo e versa l\'eventuale differenza con ravvedimento operoso: correggere comunque conviene, per ridurre sanzioni e interessi.'],
+        ['warn','Qui non c\'è un recupero da confrontare col costo: questo strumento valuta solo le correzioni a favore. Per sanzione e interessi usa lo strumento Ravvedimento.']
+      ])+
+      refHtml('Modello Redditi PF integrativo / ravvedimento','Capitolo 10 — Hai sbagliato? Come correggere'));
+  }
+  if(esito==='imposta-invariata'){
+    if(beneficio!==null&&beneficio>0)
+      return show('res-correzione','<b>⚠ Dati incoerenti: con imposta invariata il recupero è 0. Se recuperi qualcosa, l\'effetto è maggior credito o minor debito: ricontrolla la scelta qui sopra.</b>');
+    beneficio=0;
+  }else if(beneficio===null||beneficio<=0){
+    return show('res-correzione','<b>⚠ Inserisci quanto recuperi con la correzione (maggior credito o minor debito), oppure scegli «Imposta invariata» se il risultato non cambia.</b>');
+  }
   var netto=beneficio-costo, checks=[];
-  if(tipo==='integrativo')
-    checks.push(['','730 integrativo entro il 25 ottobre 2027 (se cade di sabato o domenica slitta al lunedì): rimborso tramite sostituto o sul conto, è la via più rapida per le correzioni a favore.']);
+  if(tipo==='integrativo'){
+    if(esito==='')
+      checks.push(['warn','Effetto della correzione «da verificare»: il 730 integrativo è ammesso solo con maggior credito, minor debito o imposta invariata. Finché non hai verificato l\'effetto, questo esito è condizionato e non conferma che la via sia percorribile.']);
+    else
+      checks.push(['','Effetto dichiarato ammesso per il 730 integrativo: '+(esito==='maggior-credito'?'maggior credito':esito==='minor-debito'?'minor debito':'imposta invariata')+'.']);
+    if(canale==='si')
+      checks.push(['','Presentazione tramite CAF o professionista abilitato, come richiesto: il 730 integrativo non si presenta da soli online. Termine indicativo 25 ottobre 2027, da confermare nelle istruzioni 730/2027.']);
+    else if(canale==='no')
+      checks.push(['bad','Non puoi presentarlo da solo online: il 730 integrativo si presenta solo tramite un CAF o un professionista abilitato. Rivolgiti a un CAF o a un professionista entro il termine indicativo del 25 ottobre 2027 (da confermare nelle istruzioni 730/2027), oppure valuta il Modello Redditi.']);
+    else
+      checks.push(['warn','Canale di presentazione «da verificare»: il 730 integrativo si presenta solo tramite un CAF o un professionista abilitato, non da soli online. Finché non hai confermato il canale, questo esito è condizionato. Termine indicativo 25 ottobre 2027, da confermare nelle istruzioni 730/2027.']);
+    if(costo===0)
+      checks.push(['warn','Costo inserito 0: la presentazione tramite CAF o professionista può avere un costo, chiedi il preventivo prima e rifai il conto con l\'importo reale.']);
+  }
   else if(tipo==='redditi')
     checks.push(['','Modello Redditi correttivo entro la scadenza ordinaria, integrativo dopo: il credito si usa in compensazione o a rimborso, con tempi più lunghi del 730 integrativo.']);
   else
     checks.push(['warn','Dichiarazione integrativa a favore entro i termini di accertamento (in genere 5 anni): il credito va usato secondo le regole dell\'integrativa, spesso in compensazione. Per importi piccoli valuta bene tempi e costi.']);
-  if(netto>100)checks.push(['','Guadagno netto consistente: correggere conviene. Conserva documenti e ricevuta della dichiarazione correttiva.']);
-  else if(netto>0)checks.push(['warn','Guadagno netto positivo ma contenuto: conviene se fai da solo o se il CAF ha costi bassi; metti in conto anche il tuo tempo.']);
+  if(esito==='imposta-invariata')
+    checks.push(['warn','Con imposta invariata non recuperi denaro: la correzione serve a sistemare i dati (es. sostituto d\'imposta), quindi il confronto è tra costo e utilità di avere la posizione corretta, non un guadagno.']);
+  else if(netto>100)checks.push(['','Guadagno netto consistente: correggere conviene. Conserva documenti e ricevuta della dichiarazione correttiva.']);
+  else if(netto>0)checks.push(['warn','Guadagno netto positivo ma contenuto: conviene se il costo del CAF o del professionista resta basso; metti in conto anche il tuo tempo.']);
   else checks.push(['bad','Il costo supera il recupero: economicamente non conviene, salvo che la correzione serva anche a sistemare altro (crediti da riportare, posizioni da regolarizzare).']);
   checks.push(['warn','La convenienza economica non decide da sola la procedura corretta: strumento e termini dipendono da tipo di errore, data di invio e situazione della dichiarazione. Verifica nelle istruzioni 730/2027 o con un CAF prima di scegliere la via.']);
-  checks.push(['warn','Questo conto vale solo per le correzioni a tuo favore: se l\'errore è a sfavore (reddito dimenticato, detrazione non spettante) correggi comunque, con ravvedimento se c\'è imposta da versare.']);
+  checks.push(['warn','Questo conto vale solo per le correzioni a tuo favore o a imposta invariata: se l\'errore è a sfavore (minor credito o maggior debito) il 730 integrativo non è ammesso, correggi con il Modello Redditi PF integrativo e ravvedimento se c\'è imposta da versare.']);
   show('res-correzione','<div>'+(netto>=0?'💚 Guadagno netto stimato dalla correzione':'🔴 Perdita netta stimata dalla correzione')+'</div><div class="big">'+eur(Math.abs(netto))+'</div>'+
     '<table><tr><td>Recupero</td><td>'+eur(beneficio)+'</td></tr>'+
     '<tr><td>Costo della correzione</td><td>− '+eur(costo)+'</td></tr>'+
     '<tr><td>Netto</td><td>'+eur(netto)+'</td></tr></table>'+
     checksHtml(checks)+
     '<p><b>Stima indicativa sui dati inseriti</b>: recupero meno costo, sui dati inseriti.</p>'+
-    refHtml('730 integrativo / Modello Redditi','Capitolo 10 — Hai sbagliato? Come correggere'));
+    refHtml('730 integrativo (solo CAF/professionista) / Modello Redditi','Capitolo 10 — Hai sbagliato? Come correggere'));
 }
 
 /* Tassi di interesse legale per anno solare (%): fino al 2026 sono quelli
@@ -2307,7 +2356,7 @@ var DEADLINES=[
  ['Metà maggio 2027','20270514','Invio del 730','Da qui puoi modificare e inviare. Maggio-giugno è il periodo ideale.','non-pubblicata'],
  ['Luglio 2027','20270701','Rimborsi in busta paga','Per i dipendenti con sostituto attivo che hanno presentato in tempo.','non-pubblicata'],
  ['30 settembre 2027','20270930','Scadenza ordinaria del 730','Ultimo giorno per presentare nei termini e per la correttiva.','non-pubblicata'],
- ['25 ottobre 2027','20271025','730 integrativo','Termine nei casi ammessi; dopo si usa il Modello Redditi PF integrativo.','non-pubblicata']
+ ['25 ottobre 2027','20271025','730 integrativo (solo CAF/professionista)','Solo tramite CAF o professionista abilitato e solo con maggior credito, minor debito o imposta invariata; a sfavore, o dopo il termine, si usa il Modello Redditi PF integrativo.','non-pubblicata']
 ];
 var dl=document.getElementById('deadlines');
 DEADLINES.forEach(function(d){
@@ -3095,7 +3144,7 @@ function confermaRipristino(){
     var el=document.getElementById(id);
     if(el){el.innerHTML=esc(s.risultati[id]).replace(/\n/g,'<br>');el.classList.add('show')}
   });
-  syncFam();syncIrpef();syncAffitto(true);syncAltre(true);syncGiorni();associaEtichette();datiNonSalvati=false;
+  syncFam();syncIrpef();syncAffitto(true);syncAltre(true);syncGiorni();syncCorrezione();associaEtichette();datiNonSalvati=false;
   documentiSalvati=s.documenti;
   passiFatti=s.passiFatti;
   if(s.profilo&&PROFILI[s.profilo]){
@@ -3141,7 +3190,7 @@ var ETICHETTE={'med-tot':'Spese mediche totali','med-rimb':'Spese mediche già r
  'don-importo':'Donazione','don-ente':'Ente donazione','don-reddito':'Reddito complessivo (donazioni)','don-imposta':'Imposta netta (donazioni)',
  'tra-reddito':'Reddito complessivo (trattamento)','tra-giorni':'Giorni di lavoro (trattamento)','tra-td':'Tempo determinato (trattamento)','tra-detrazioni':'Detrazioni rilevanti (trattamento)','tra-ricevuto':'Trattamento gia ricevuto',
  'per-imposta':'Imposta netta (per mille)','per-otto':'Scelta 8 per mille','per-cf5':'Codice fiscale ente 5 per mille','per-codice2':'Codice 2 per mille',
- 'cor-tipo':'Tipo di correzione','cor-beneficio':'Recupero da correzione','cor-costo':'Costo correzione',
+ 'cor-tipo':'Tipo di correzione','cor-esito':'Effetto della correzione','cor-canale':'730 integrativo tramite CAF/professionista','cor-beneficio':'Recupero da correzione','cor-costo':'Costo correzione',
  'rav-tipo':'Tipo di tributo (ravvedimento)','rav-imposta':'Imposta non versata','rav-tasso':'Tasso legale dal 2027 %','rav-scadenza':'Scadenza originaria','rav-pagamento':'Data pagamento ravvedimento','rav-termine':'Entro termine dichiarazione'};
 /* Nel riepilogo solo i campi della situazione scelta: un campo dentro un
    blocco condizionale nascosto (.cond senza .on, oppure display:none come
@@ -3327,7 +3376,7 @@ var CHAPTERS=[
   'L\'invio dal precompilato passo dopo passo: controlli finali, sostituto d\'imposta o IBAN, ricevuta da conservare e tempi del rimborso.',
   '✅ Checklist prima dell\'invio','tab','checklist'],
  ['Capitolo 10','Hai sbagliato? Come correggere',
-  '730 correttivo, integrativo e Modello Redditi PF: cosa si può sistemare dopo l\'invio, entro quando, e quando invece conviene aspettare il controllo dell\'Agenzia.',
+  '730 correttivo, integrativo e Modello Redditi PF: cosa si può sistemare dopo l\'invio ed entro quando. Il 730 integrativo si presenta solo tramite CAF o professionista abilitato e solo con maggior credito, minor debito o imposta invariata.',
   '🔔 Scadenze e promemoria 2027','tab','scadenze','⏰ Calcolatore ravvedimento operoso','tool','ravvedimento'],
  ['Capitolo 11','La checklist dei 10 punti',
   'La scheda di ricontrollo in fondo al libro: dieci punti da spuntare uno a uno prima dell\'invio, dagli allegati al numero finale.',
