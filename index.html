@@ -782,7 +782,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     </div>
 
     <div class="card calc-tool" id="tool-ravvedimento" data-title="⏰ Ravvedimento operoso">
-      <p class="hint">Versamento in ritardo o dimenticato: paghi imposta, sanzione ridotta e interessi legali con modello F24, prima che arrivi un accertamento. Gli interessi sono calcolati anno per anno con il tasso legale di ciascun anno (2024: 2,5%, 2025: 2%, 2026: 1,6%); le sanzioni distinguono le violazioni prima e dal 1° settembre 2024. Risultato orientativo: codici tributo e calcolo ufficiale restano quelli dell'Agenzia delle Entrate.</p>
+      <p class="hint">Versamento in ritardo o dimenticato: paghi imposta, sanzione ridotta e interessi legali con modello F24, prima che arrivi un accertamento. Questo calcolatore vale per i pagamenti tardivi o omessi: un reddito dimenticato corretto dopo la scadenza è una dichiarazione infedele, con sanzione base diversa — in quel caso fai verificare i calcoli da un CAF o da un professionista. Gli interessi sono calcolati anno per anno con il tasso legale di ciascun anno (2024: 2,5%, 2025: 2%, 2026: 1,6%); le sanzioni distinguono le violazioni prima e dal 1° settembre 2024. Risultato orientativo: codici tributo e calcolo ufficiale restano quelli dell'Agenzia delle Entrate.</p>
       <div class="grid2">
         <div><label for="rav-imposta">Imposta non versata (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="rav-imposta" placeholder="es. 1.000,00"></div>
         <div><label for="rav-tipo">Tipo di tributo</label><select id="rav-tipo"><option value="irpef">IRPEF (saldo/acconti)</option><option value="addizionali">Addizionali regionale/comunale</option><option value="cedolare">Cedolare secca</option><option value="sostitutiva">Imposta sostitutiva</option><option value="altro">Altro tributo</option></select></div>
@@ -1204,7 +1204,7 @@ function avvisiRedditiAlti(reddito){
   if(reddito>75000)
     avvisi.push(['warn','Sopra 75.000 € di reddito valgono limiti alle detrazioni: la stima potrebbe essere più alta del dovuto. Verifica nel libro o con un CAF.']);
   if(reddito>120000)
-    avvisi.push(['warn','Attenzione: con reddito complessivo superiore a 120.000 euro alcune detrazioni del 19% possono essere ridotte progressivamente. Sono previste esclusioni specifiche (tra cui gli interessi sui mutui e le spese sanitarie sostenute per patologie che danno diritto all\'esenzione dalla partecipazione alla spesa sanitaria). Questa applicazione non determina in modo completo tale riduzione: considera il risultato come indicativo e verifica le istruzioni ufficiali 730/2027 o rivolgiti a un CAF.']);
+    avvisi.push(['warn','Attenzione: con reddito complessivo superiore a 120.000 euro alcune detrazioni del 19% possono essere ridotte progressivamente. Restano piene gli interessi sui mutui e tutte le spese sanitarie (articolo 15 TUIR). Questa applicazione non determina in modo completo tale riduzione: considera il risultato come indicativo e verifica le istruzioni ufficiali 730/2027 o rivolgiti a un CAF.']);
   if(reddito>200000)
     avvisi.push(['warn','Attenzione: per redditi complessivi superiori a 200.000 euro è prevista una riduzione di 440 euro su specifiche detrazioni individuate dalla normativa. Non si applica indistintamente a tutte le detrazioni. Questa applicazione non calcola tale riduzione: il risultato potrebbe quindi non coincidere con quello della dichiarazione. Verifica modello e istruzioni ufficiali 730/2027.']);
   return avvisi;
