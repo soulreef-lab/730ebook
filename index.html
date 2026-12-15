@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b7a3e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="730 in 2 Ore">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <title>730 in 2 Ore — App compagna</title>
 <style>
 /* Stili riuniti in un unico blocco ordinato per sezioni (base, intestazione,
@@ -301,7 +308,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
 <body>
 <div class="wrap">
   <header class="hero">
-    <img src="data:image/webp;base64,UklGRvAiAABXRUJQVlA4IOQiAACQcwCdASqgAAABPmEqkUWkIqGVa24cQAYEo3ALgHxV/QDYbfIvQAM8h03xPrI5X+T/u/yI9rPmfve+N6jF7925+w8zDorzkf8f1Rf2T+8ewB44vrZ/tn/F9RH8x/0X7ne75/w/20903909QD+n/5z1tf+17HH97/8HsIfy3/RenV7MH98/6/pl6poyf/Ifk352+LH197f+xbmX65f7X+8eov07fXf3L90/Yj/P/33xX+Ff+B+Y/wEfj/8+/zv5pe8J9F2fm7/6/0AvZL6b/yP7v46H9j6I/Wr/l+4B/Lv6z/sv7j7g/5T9a/Jv+yf6r9k/gA/k39r/5P+Q/NX6ZP7H/3f6n/V+on9C/zf/p/1PwF/0X+5/+D16/Zj6Of7oNyQ6jLhmHG9Cte/xK9hV1TZYJmq620X0Cpxg/c3rDqTZJXiJS8526jcIJ//M2biqUb0+++kh15SEBMF7Zb1ePRkfpjaz9WY+OGG7IjQ1jPhJ1XDhKlsE2MU9EirshqfGGkf4eFqykCgz8xcqO9UR0jFZSXhtEwIqviC7MmG9eDfS+eXHhDG1v4qV0pW8qFGyXU90fxKsOxgA+/LCHk1t33JvrATtDHhnJ3dNztHJ3Swdmp4FIlNAVJaVyM3SbimhW+14OBP7eMZmcfEb/bc1qzruZun58j+z1B7MRLrlJyftM7yIyKM7F2HNLer2wUXMRt0iNzOU0jFilenX8GWLDIGadKCYlPYWqrjrcaRkOMA/NzaWzj/6ozkeIjcEoCBvPiLYihnMj4BZtfqoYWphkhvtagmhoNsK7yFWQloN2k7SQzCbUL/yMP9yx9+YIhz/ZpGfvUfBRblYliKwgN8ttZSWWusJ4cx2z+j4Gig4KgB7vfjCfME9wC3XdyS4RMELbEX+cfvlN35rd/Wkhjg1xBbzcek0xDkxX7l5Td+nN04seeSwovWM8o++VvbDmbErh+E9O1NnENAlt77Wsu8nsaZeK/pZxAm6jAxiNRuaWe8oKGq0W4tkkwI2yaPixoTLy2XZ21v7nvGR6nOGaRNx3xNZSyVOdLKNj4C5hkiUN/FbOK9PSx1QkXqo9+eai8tOK+E7FjhKyeIZMe7vuTbzR1cv3B8jJoKC2a+MSWLWzpWtTWSl7uWNlPQfqdrtxibfHpSQrmreIZ8i1DkRKAzAheAfzaqDHtXigjiXhA4DeZV0Ey686K18wwrTycBr5sx0T8W4ZQJVKrfRK2DqOIy2ELGkzHZfGTAA/v6GhMik1tQmixwG48PCQdVsGR948tRM91OgsMDhNPhIglAMbTlHODb5kQQ/bS45DjnfFH8RGThbZSBRRKtNzGzQSpYD6MJz9OwHIHN+xKGx6y6U63gcBdrZfjZd29xzsgel85LdIlYJ/9WOXGz6tnoNgWn5rxPhl2d7hyllDjicDkJXhoSX28dnhH7l/KWBxqRuyaNlnP2FU83gbmQbHpC9x/QaKaeCW7SSf4wWdYL4DlsGIC/2F/5DtsjSDw1aNdNbVTeQ0JzM3p6oCmU2+x564gggeFlitTC0PImqKQbJF0vegmNPxtx9njELBtTIaD2Bq/xzk0KfkZ8HrkNesMWreNIVHkOVnJE+qXCozLDbg2JbCn6ZAtHHKC8gTwci2jgoCQkdySVFLKGkXD9RxVu/tIwN6Eh23tuD0wCdcZDEZsgnzLa4r6Lhxwv4oTdTdIeOYE0fFP/4D9HBB53ni2S9HzGXlHP36837bfNHAgjk5jwidWOYJXKK7xH2eypTfqKUVEGezE0EObXBAwzY+Er/LjGTMzsMEpTU/2Zr4xtlqkixKKaG6tIOynkdrmhszblDaQiqAI//CUhNEPKUsZn8dh3Ph0VlValOY6HNYGDUZb2lWtG2fqpytVjMRrVP2MRWn0bp8PZilK08c6OQbZqaH0iaJVw6dJs4fkjC0+iUESsxhVE2Bot8l+BIkJspnFwXxMBmbaMiD/Dxfpehafl6VKiMh1GkpucqQFoZd8ZAOTzMw/ydG/OANONUONNNnY/hVK1/XqVMONTJU6PTKIvFL9W670odvL6HuLZxnnYwysglds/4omO/jB/n9KsF+sClHaHATtObPY+rkxiyzcc5eBm9ajRg8EL72/KTOb1zvRE8zNVGTxnKnMYL9q902R7d+wlnXT3Eqe9pAJRaFV7043I4xMKi4gZJtsiDVJvhY7oScFXV+gIFZkosY+WR76keEn6g3dIPvzyMNMSI+/4VkAqmu2fxkZiIejVitpxkyh1oHFkzFN1eRkHCyunoj+jR8CfJQDmfoIb6+E5FBe+PE0UTQUD2FZg2BQrY7YIFzH7w1cTxwW2Z5JfVEb3wIT5ynRhS/u8cx8VHgy3c6UNzSoe5RuIvMvHwhHsM562H5RMB4je4tKRqq7F3uv0X/voetLUW9l4S3NABogjiFpSZF49yklN7D2je+yVfIFjcTbuY7z1ORaPwcetPs5DjL/DVNG+Mm7UzyWsrvGio3HfvymomW/BSBg/1MEWdQL88mJZHtkZ/Wcv2SpBeixIdL7cgI/uMmX5lAcUigHNlR5HQ3w9WA4eXPNH3cYTvmtW09ow5//eFFqajt8cm2yBUjteR0YrMFj4EqQa/uLPGJHJ8XqqAJlzPh8GKwqaO72nHBAH7isSQutIQEg7bCpXFzOkJHFb2yg7WtsrNH4TbXzLzTywHpjki/R+nt+OqYWy+/kCVHo1tBPTzd808DM7VwEDQa/Ub76MLXJPORhKjuFtS54G1vaWzy+AvpI8hvrWF8wKyQ9SI005Yq4BY3uP95WG5cFlTagTDrvz8tyJ/C39D7yBxAY55YT+R5iioQanzTQFjYKzWz/Nizj/TfIrtMCz0C4wcSOV26JV3ymfdsVJ6VPXC9j0Tbgx/ltk3UA7dpyy4X5J6xmrdc7/ddDCzhARXPPWaUF4WeryIapE174+0FQKR/4d8xpTI68CQFNAXqh2M8SKQLsovrw+D36T5CZZLOBeTyI2kEG7tk30QVev9SMHMmw/tCdAMvi80AVhgrB+iHCnm3vreDCRRVkT6vvQG1X4BMj55t1gAVqvynsbS0zo4ydy2HUd0qkunamnct6hfG2Z46hQccSiym6k4Em907bl8RF7mDERvhjMiyOD8vZ3oVqsJPopbaC9lZHfxIvx+ayK/V3N0NDIJZW9kPr6AIKtAxRGDMJi05NV1EmcGQ4HDzGDYXLt4XdDNHxBt6n2l1NVt7fwdAoz2VI/LUCUuBLdk64Uc1aPxBab4PD7NYCtSblwk4MfVfZdbp1/4Ty2/6CB2neCBW/OrM2IbvpOWW386WRzEklJvKS0bLVg8FW3ua4c3LP10ybbudgtf2Sw8oVXAXfu/t1s7P3gBlX7Cvd7oqoEJcCQYQHUvjLhvSn7G64YHoIsge0DwUSHbvbBMr+79eIEXKDAHYnfpExyhi39fesjaniBQCgFz5L6wI5lO9dkE2/j6h45/KTJL48IFa5NC9h2HdLZs4WNjsYBTmUnWjpz4AD+9OIXqo0B5JY0EjBJmZ6Sk1DZUD0epgg9/0sdsNFQ3fPVwZM+xYrvirNbSILR5e/IcK7RI1TlaiRd1uHv8tN4NhC0AlrOALb8R/5hL76l++psMNkZb+YRxgLLVJwK0W0KA46SG9CWhv7hpnraPn0DpmpqjrvSD/STZVel5CPitmt3QS4Jlf25xM/mrpNktH08onU5u9BP2lux5RnVNC/IwvxvL8SuR+0PJYB3pEzmniXt54HnVRiaBDkqjcV1LAQp+lk1znot98Nk+meXcazvTHoeBmV/+jbxpXDD64/A9KAAo7tUcf6+0xTpxqIOetP8jhMGsWhdfxvQtt8rjKeIQ/hPa5vN06r06+vDXtAsVhQSQrlIOqxJMh430ScGOefS3/kK+0yzCLT/H85Y1JceljKR4LN12qjy6Wu+ZjOga6gXfCbVlvt6/dDDsx3M7Z6Hrh66cGd4TrnDWFoVoc7OmCh8480q1kZ6KIAZGLoiOY3rezwF7GGQHHstL78lAJccbGTOBUiMjjgPI83oHvOQsLLKhdE4OVx1TyFEdE1mDuY9byepvuOpN7Fduaf/jcMUD4HWQp8ys+rkJQuBAHdkT7+opLaC28DPPwpSZu6IRiPvOQoiHA3ly8EqRqnTxyq5pTirEoz0xfEdEWe2lWH3W0isOKY0daiAqAqAqA6y4X9O16VB6bvwDsu+OUbCBe3C9b6eL0NAyMvG9lMEQl6rmH0nGkW2Wfrg8HLjamBu67F0KnP9Hf+kgjwr8T/f8cJujw7cE3FTyvhoFX2CuDsn4UU2NL8lr40Cf7yL9Y3sdrjeGqUe/RmOf1UIMGgwT40bPMKdc/k8wNLikDYEtaAv5tcsimfG5safI+cs1g9SqBx5Rq4LxyctC1vS85XJWMfd0xfXvWDJJqMhveUZizPYoFZpbY1BVpCdwsnpsZxOdxKCEwlyOBm1UbkeeKuAOT4gdnhUO4rSajI11Ju6rZL5naPZ/NsM8AB+CyGDlpw7Lf1IM6GjYw0hXGkTML7l6mib3rBC0yJRuR7FV8qus3cbx6XtEpFp091D/bQVYsxJymfiZUQJ2xMAZpdzsR5iw33cNRzFIV26YVRfcVtvxhYxLwMJdQLiwAHrgyeoWl6uQa4MDjkuUhWBbSw3A8yRqufrG94woUhdKqpizffINRYbbPGIeeWoPlofd7TLoZIzHZoHoHQ74ZxbR+4TkZ1qluetNElPCFiGyrSYaAOSzQU2BrMhA6gT1z2qfDt9sCq8Tjj+nmeC6a5xEioqJ6WCITMFkFmKP949oGrIEcKwM39wGOdKqRzgAH0ghmsMDRJcZPWGYHHfuLufCzGa+Ats4RIuqJQRrGI7gy0XE4UKAl4YkijD9+fxzcYEmgMXFNW91tdCNb6JKOTQRXVJIHms15UHv/bC9TfScPzqw+5M0SbTmG44FZwc6Llm/Mvd5d1WnhDY6ohC7495QzaPpoyBjj2cw30lE1d/W6euNl2YVHwqsOCF28Pwn0JjRdbtXg3Z+J6j3DJo7fEvMGGpuDjqB810bXufgrbCB7ayER8gEDWc5vJFjCYwGRXyCozOMLX8fLTIiMszwUGhcFAD6XBP+D/Jy7WcsJBIm3WL0y4Zysq+0V0eERLhqToyz17FNZeSEc3pQa3aJEHczHjoRRpywvjGDZGeCeGKT3age1WXccu0u2vekHEHkKcBBH5ggQ8Q1IvbHWtggt0qbJ1cqYn+7EchGF6fwfwKBL989mwYJNDfmWuaXy8P0/qXuwxV5Lye6Qq1E2lPZRCj9HGV/xHA2M1VCBcY9ohPrFyLUR2LwGiYtJmPJYJyHwEFvPaw0M8V9qvn8PZRKqLIXK+p8rtGB4GCHNynQwMgx7HhleeQj2ej4d7TGX+3wxv//JgunZ/tf17CJt9+OPx/8ufxK2LtzOjI/3AdMqtG3vvc7vuE93JhOhncDwnHFNCI8ySzll9YS0UDsG2Ld/ElixyH5flmKV1CXONTxOODypOnriWvhzLmFYIAU+6Ykkvs0NUuVuVTUJovBLUScQClDO+MLP2hgzfqqt2VjWx/AqXpcpQv/LpRixekEYWHAye0wLhYqUq5FCaUQGnyzbBovsc87fVqang7hgko0MIGTTVz4510AJA4M+svYjgyumIBYNdUaEeMOBvAt8o3SKCHdoCtgDz8vlG0q/b0yID570SxGoBlAKnJmh3k8E/FXzNcZq+eFk/P66PC5APwcfxvKMKoElvIwZ5AvxWlzZ8zjtZS15AUmiksclCQkAI7di3aurb90xatY4EfETQldBk0wl8DGezVplrSvSGsSacEI4Dc7v38wSW5tUMLRM2R3bG+aL/2t248tZkhVgYEEiqHiB9AEELsGG2WjDp25xl7Ak+YKWrm2Dgw8IwP0xYNk6jG+oiwX/MOPt0GGzC9DupIeuSS26vf9oHXzZvbNdzg7JKw89+IhiJ32RHlHUF0yxw/e5/+GrPV5zkuGPtoojjMleqx0ndIPXBlURRHD7WnRnF/pM4QPOmz4imYPkpIx7NpKzDL+BRb8CVr5GevJSJUPuPs2l3RqWkM52xFnFTdAyQ8Jora8FjRhGyv791AeWbOU5h/o4TCc6VLAdyPRobodfzCQ1bnKmEJEEKo/cgVMd4W2dF+VJ/6wfMcMinlIoAUg2LymlgG+YwMksNeX30+gYnyScqDj1oddDnGm5UODzTQ6+3Xp2qbtNs/V5J6H972hTKxO1yya80jOjS/tQXAf4z6YsTaKV1ZRWOnapmyPfJ/K8r87ispAT8n72LjfFp5W+v4FC7Be0LMCYuQZ5b48ZUR/0f3LhHZUvAPg3t94M3N1X0NqDyw7B+rJYQa1XAmpxHgmG7OhR9AXZx/brTFzgqz3zIX48MTO1O88E1C6nEloLnaZ7ClulojBbpPJp+EcIrhaR8N83dntXNZpLBgLFXO9A1NqgvsaZOPxdm9FAf/kc5vJxHsii10QWDCI9kFdnpBkdrX28to7E7WiehvzC0wkiHDM83wDgnd7zu9w/BG0DIKJ1bEpbteulL9ameBBff+TLjL1HbLpfx9X5+9T55iJkwsLqQd2ewQECTdttPJipROc2H8WGKreeNFy7dDtE0VI/1lB9F8P9YgoZ8to8BMfMX8mGZrQLRUZz/D026GyhfCRvtuqfsdLA1gr7HuCc3HlpUghnUvAvaVCs8b+j8uETeDpHF/GJ0T9oF7LEYLixF0XjSEyfWEqUGArRLSyPra4N5123nJnoUHo2s2XpSfjpOVoOaL+boApJXEGIX2kWQsWhYbuJOFQ6y9n7x1qkEI8nzBwN1ZzVrX6qq6pPputb8DH0pqFDrx2ElaeyYKxjEHOWGZQRF6PMvEzgU99BUk0a5jctFaLFafqcS2By2gfskhpAeoyo0J54gjVZIbUV13fzy5VWPOEwsqBpcFz2/a6fNvz5L8Lv53Jz3rPDbunL5ct6NvS0lITy5WiQq5+M9GYY4OghLN3emqclN5Uvs390fN7QQ1wW6oByj0D3IUrJRm3b384TizV95WGCwo9YCWOG65/AHXTeZ+Z4zm7e3DdQPFjXAJE7TmQ+cHD9oTv+epEAQn2GGkTiez8FCYc+677rl+NUOKJ2eIQ6P1x545AgzrSWO1jBXV9mZBIWE5GFqwuD+STTHdklSqJTRlaC404ozNCMp8xv+MSXQTPW9t0tbVdA1+07voh33JPk4SnijFrxgjmdzTV6pMAZhPRf6vAKqQWHXBQajxLbm7Vc4lpYnbzW8OnPQSQc2LKKdPR2N9CXs1tflIJN3piwwO+qUHUMW3C6xq8WwbUb097mRRU77J2IEVo/d0tgO/G+PK9S6X1FnGpM77x/4uIb3D+uJiNyvXBOP5G4ULV/tf4xSJsXOqQwz68HZxhMvlBped6TeY5Icg+dMncIwxDFQMlxYAfoeGnxCPqtrHLY24BpFvvx0Z+W+7JF59S56Yz2SGy59s1hbzy68QIEs7/TPh67mlbkS5iUhk5+dZuv7vC+k9yc5laKacU5tDWfYHmt9iNcVvJIeoPwB5y+CGJ5IVEqirUuOVrcMFiSDvS+XIcKBwczx6VsY2flJU3WUC6WdEqf3YcYYonf6CJYhSojPbIzClABvqtvZaT72pog7PExl134gYx+1TGJyQUsFOb6hwnE6FQHE3pUvRBoiuVDJhaSDeuIhk887wrrweBDJMzd/OrfWRH9qA686K9QzDb7S90FmzilbHXvWC2FidQXM9Y6GQ9MfHHpyhtr2Jl2nsgDx6o4IZA3HjiDDG3wXdzIS2LZwZQLr0e/8QN95bh+Zq9SP6KOoIKz2Ziwx8zjc5u9Zjte29vWUja21BzD6A39VhbnFhBonQy1U7330O87mpErN7epW1GJf8HgMMGMJoGqgpUCegsgH01FsImG+OP/fbedSTBqH79YUPFva7fjMaFHHQf04/oFcKEu20IiKcmF6p3jjH3VCuxFn946kwW28yXTf772jxOYsPw85ZCti7y/JDWY9VeFaNu5KwCB0lDnWHBQhpsOEI+IheBn6ahpooVa146Zdp1KEVtWp7UUeu5dV5RuBgkDVmQiC6DDNOPuRcEdHqWPNMD/8MzEYLHVbr2GTN65JQhKMwpSXuWJmEAMEqFATDPJ8BdtIB7z4XsqnLM/R8jCmCn2nrOLv/dHl9oI3gu0nwucB5QcfGyN7nGuodRD7mDArtVxSVOulAHlntufKKe37R3LCWjEo/X5pTvGQbsyIxruTfmUITE68yHmGpnCnEWz/wEaojDx0q1FPs1CFQwbMujRduet3wsfHTVQbOAaJbTeIes7bnHKgxTzS/WZLT8IrFkmecejg+WT/c8nwn43NCL4YkTiMNYETTCm1fyQ8bRKa6OkkuP38Vla6R0oGM5+PCXb08mQtuahZCYIeWE0JkYzqX2h0RiQtDblEnfHEu61DCjzY0dpzcM9tRgTUMdReaeKlMjMZxvEqS+ZR3hOgv09GPp4IkmtTxWnGYg1lncq6jzDCwyBEkjbkDUdTrQEpONhFyCninhW87UBJoILp9lYASXoaODGYg6db1uuqTGBLPhmW2ZAImm5kLI/PwHoB8J2u2/YlvyhLtjVGnoOWE3z+S6PWVLf75883crj7+6RhYyaOVEOYog6cu7X2TUhsQtpxrl0mHrss5Et39uBw7p1oXneZVvD0FkuHVDXC/wTUXsdPXrnw8DF9BeG9aD0nER/FPV9IHxrAfUauSsizDhO+347yg9FhZyNHRkROaMCM44NHA1A7MN5mL1zc9nck1eyhktxe9a0xLWQZX/Gegg2FP6shZcCSLH9Xb26qtRJ7BDKT5q1sC0bKCtu/CKdzWWigrSCVCyk+RlaulqnC4nCxvm9RZc+E7Zyu4eTCC/9+m1+pvM2HZqNEasKibYPxFphxQ91Osuy4iXm/24+SdAh87ptFnnI6NMudIpfHzQCN+rPNh1NDT3BbE93dLIKtufPitofgrOGJ4MrMgCcfZvU1DOtQkBK4H9DRNFjQe4cJO7hq8/dRDriBUH5HF8zme6YvAFh43YVoLgUiC9yHv8vwytMoB9KefJN0PhM6JZxp5uVfBcoFW5RdTg7kcIVC5iP6yIExPU5whBGPAqj3oriFqOkx8vNLCiQ74hoDXa3cP6erg3i2x80OYuTi0Jbq1GGjLG17VI2lqvPYw6hwlmjVVaPhfQKoBUZQnOp34sL2EmGjMuxtIzFmo/Gucsk6b498nuEyUBE2mcucXeQ8IXTZeGNqZgN8ZpR9BMiEYhebhqQfXc63JtwnMyOeygBUESVMVL9PpMc2Q/JD2xHHeUxeuEhq/mgTOlRh48IA19Q5UZ8MzKtRTMsHQrv8MuvDV1Mo1vZaHNANFeYVBkWNOPhafal6oGHem69YK1jgSY32ymxn/3X4qQJSM7jD35xfK8uM/JQEFIL3J/TKUC1lHk5NrfLg69JN2BwRsdlSSr1AUPLMO+O2aSNqpzQTqFgTumGQnI8o/8hXGLm+Mv+1P1jJpjhurgTaCY4Zi2s4jsNRG3v6MrbY8tlEo19dO6LkYevCW9EbOQtq5qDTkpKp0pH8bvXQDnVwLiAYcweX1roqsUFz8iCYhmuAob7xyncfOj2fQY/UbYWTy+Gls73bXQUjbMgWByy4BDj4fg4kBu67He/bSwawg4VlpwVgMhIwCsBWNNB9M71kPRmrCNu7z3FcmLK0DgikUSuFb9FkZP4VxzbQNQt8P1Pws+XeS2nCEvsp/eE5BWZxwNUnRM+ChUZHvE2UCnZn5ooVWbx8mKP0E/GJyWtrU93SW4sQG/YTqKCsuJhFdZwPWmusAALphmFt2xshhrihaf+01LtjIGR/x0G5/6HgaYH4lNY5oavlPXuYfFX+fQaTEaSmIBF4ssedUgk+zPxexWCGaaaLIF+z1kTZIzktpAb/nY+DjiiDap7ZhBFbU+gQJG79UQwvww/IFBAcG5YvlcJK529ru++oWdlD6nw5o4afC500kROXIj/0EzHX2eZb2WUwA1rIWt4iPI9z4vdKFxIJ+NN7UFOp3Zvn9pzL6Qj3K0UW0RgQxCZVGJHYXj4UndIV9ypBrFlKSJv2h+UwCPxK2PN5Gib6TXQXPlNMpoRD78wwbXgZHeTanlwIP8VU1N22eamvXJxMBwaPa3Gg/jlVxOuTkGMk9M/3Zy0zpZHT/8O6HvzKfwdfxWR9yxOVv6egmuqOAKb2XQ8laNSzveXmm77WEYJX5qDzvK/vNAM0RU5nSXPcAk66dLx2w1lcyR+scYxAPseF+Juc9N5uVyFJKToxFwYOs/fwpIl+TlykWwB/q4PJFGDDp5+lkLs9jHlJv4BXMSs7ayrMImGzGk7jNjCXGBFUj1Z/cVCBDXLDOLtI2Xl0fN3Gmnwq+G93OMaYCv1PlTaJtXkV//DszEAbIAzRjHux8R0QIurwMtv3BMjglWEXyMPX56rgE/sydoNA0MxZSxTk08dhJW4oH0dW9b2Xe2QnA8C+CxDCQtoiGfbFwROGcD6hlufookF4Q1/X0354U2xNC/5XueclLrvo26aWTzkG4fBA4R4HMXjDEQuU5sZT1nNMivdzwHTdLasPx5H93PrbPBWL+zedrlNTscG7qjSCwGkMiX0HubaTfiljVZnxCYcPOCYAFmzEa5Dl+/nx7iboz/+3szeMhpXjvPebAiRJ7TJkRe06b/SGAUaxNZdP3m0t/PQMAlAupiIbolxIni9w28AeOFU6xPL0OuPcN5RhlOYQp++h33OGLrg37sKH7ReEFr5f7pTxkfUMmSuCXjIXR3vpW6L5u0MhfzSv8jM0Afd+kh69dF5jjeA+RP4D5zPS3yqQ4yL3YFYMaG4Jo2GWqzi2gsYTGzIuegNHLfE6EtBi0MUlWegt+Dk2ZQwFvKPoau3ZTzqfJzX6d2ci1sfhfHOpGkHQ7L32KtdHj52xviM8NMfnn5UXwGQaXcMeTSAdGHa1r+vF+cHpg/UhUPBgHzyu/dwgDtE9lXlRoRgjTzd6bwYxZEqQKM/z121JtH6tQInRtfRXLTjBZXouH2ndlAQ6fEBLop4nRC9oZPTae2Qg45eKLw8ELxZ2wm/MliuFCJq1yB9/mo5BjCrtwE3DTnvAm/eDXOXdF1arwp7u/X4kiBWbCYtSasIdLuDAK1E8DyCPp3pDGLZdFr5i1M5x0uffnWSanOX3X+4qn4OInwpNZkJE6UowmBduZ/XMYdftO1fR+h24xDrfPEJHUL3Wfx72Ii+7hRd5jqRKLJEiDxS++8JG2qt8uSM6ZPdHj6OmzfhRhWKPriqHDXNN4AI/rzmKZiMK7CUMdtVX8ry5fpM/GWdko0Nn+euKmC7D/T7XH3JBRY7SwhFiKykQJ5+cI+/teEMDqHxihjX/ZP4aK6Qun9eVa9v93QRBn/eClR4Z4Nvjf8/pe1HUX2HrTNXlYnuEW9IB1Dy9XhLNvVL8H/o9qt8XWX0/KNNrfioIrcZcyOMDHHiECBY+bDgR575Mw0AS8BDVN2Vy//tu/qeuULgOQKCCxHnFvOqr6yeXD+vkwErt3uZ4tBSsZsGw6T0mwercjxYATv+H1t+caFGdFZU/yFFQlsxyyqw+18w6Pt4PjAfQ8djrACQgZODa1uEgRaZYtd4dc5iNYDQsdBdm3R8xA61P8KIF37QBBs2Zi09anbdalQxoZ21LL+2h3l6MSt6eNnBD9+0YT86SEXxdcZePaNhe81jYeAt4ge8GORbaqUJvfaImkzqnw8IT7hd2fID1l5bDu/XQxn3gQBkIzKLnma3a1MruFIizXFvSr/uEjEgk5kvz6XkUYxOJSr3FzsByi5cYkCoO1HSAKxVwhM6d/MqNeJRF2pJT8EzjZ5iTQE5a5lxnEvEA4Odofx8Ma9c4Ro116AcRYXGKXXc+arqexTCtnq6Nc8oqle1uAA" width="160" height="256" alt="Copertina del libro Il 730 da solo in 2 ore">
+    <img src="assets/copertina.webp" width="160" height="256" alt="Copertina del libro Il 730 da solo in 2 ore">
     <div>
       <h1>Il 730 da solo in 2 ore</h1>
       <p>La guida pratica per preparare, controllare e comprendere il tuo 730.</p>
@@ -325,7 +332,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
             <li>Conferma con <span class="key">Aggiungi</span> o <span class="key">Installa</span>.</li>
             <li>Trovi l'icona «730 in 2 Ore» sulla Home: da ora aprila da lì.</li>
           </ol>
-          <p class="fine">Non vedi la voce nel menu? Prova con Chrome aggiornato. L'icona sulla Home è un collegamento a questa pagina web: non garantisce il funzionamento offline e alcune funzioni (lettura dei documenti) richiedono connessione la prima volta. I tuoi dati non vengono inviati da nessuna parte.</p>
+          <p class="fine">Non vedi la voce nel menu? Prova con Chrome aggiornato. L'icona sulla Home apre questa pagina web come un'app (nome e icona dal manifest): non garantisce il funzionamento offline e alcune funzioni (lettura dei documenti) richiedono connessione la prima volta. I tuoi dati non vengono inviati da nessuna parte: campi, risultati e checklist si salvano automaticamente solo nel browser di questo telefono (puoi cancellarli in Calcola → Progressi); i documenti originali allegati invece non si salvano.</p>
         </div>
       </details>
       <details class="install-row">
@@ -337,14 +344,14 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
             <li>Scorri e scegli <span class="key">Aggiungi alla schermata Home</span>.</li>
             <li>Tocca <span class="key">Aggiungi</span> in alto a destra: l'icona è sulla Home.</li>
           </ol>
-          <p class="fine">La voce compare solo in Safari. L'icona sulla Home è un collegamento a questa pagina web: non garantisce il funzionamento offline e alcune funzioni (lettura dei documenti) richiedono connessione la prima volta. I tuoi dati non vengono inviati da nessuna parte.</p>
+          <p class="fine">La voce compare solo in Safari. L'icona sulla Home apre questa pagina web come un'app (nome e icona dal manifest): non garantisce il funzionamento offline e alcune funzioni (lettura dei documenti) richiedono connessione la prima volta. I tuoi dati non vengono inviati da nessuna parte: campi, risultati e checklist si salvano automaticamente solo nel browser di questo telefono (puoi cancellarli in Calcola → Progressi); i documenti originali allegati invece non si salvano.</p>
         </div>
       </details>
     </div>
 
     <h2>Calcolatori e controlli guidati</h2>
     <p class="sub">20 strumenti: tocca uno strumento e si apre da solo in una schermata. Redditi 2026, dichiarazione 2027. Le stime valgono sui dati inseriti e sui requisiti che confermi esplicitamente: se un requisito è «da verificare», l'esito è condizionato e non definitivo. Non sostituiscono CU, documenti e prospetto 730-3.</p>
-    <div class="volatile-banner" role="note"><p><b>⚠ Dati e documenti restano solo in questa pagina:</b> chiudendola o ricaricandola senza salvare, campi, checklist e documenti allegati si perdono. L'app prova ad avvisarti prima della chiusura, ma non tutti i telefoni lo consentono: salva i progressi in un file.</p><button type="button" data-tool="progressi">💾 Salva</button></div>
+    <div class="volatile-banner" role="note"><p id="autosave-banner"><b>💾 Salvataggio automatico su questo telefono:</b> campi, risultati, checklist e percorso guidato si salvano da soli nel browser e li ritrovi riaprendo l'app. <b>⚠ I documenti originali allegati non si salvano:</b> chiudendo la pagina vanno riallegati, quindi conserva gli originali separatamente. Per una copia di sicurezza scarica anche il file dei progressi.</p><button type="button" data-tool="progressi">💾 Progressi</button></div>
     <div class="tools">
       <button class="tile wide primary" data-tool="guidata"><span class="ic">🧭</span><span class="tx"><b>Percorso guidato per profilo</b><span class="desc">Dipendente, pensionato, giovane, famiglia, senza lavoro o studente: passo passo, solo ciò che ti serve</span><span class="rigo">Inizia da qui</span></span></button>
       <button class="tile" data-tool="mediche"><span class="ic">🩺</span><b>Spese mediche</b><span class="desc">19% oltre la franchigia</span><span class="rigo">Rigo E1</span></button>
@@ -602,7 +609,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     </div>
 
     <div class="card calc-tool" id="tool-maggiorazioni" data-title="🌙 Maggiorazioni notturno, festivo e turni in CU — imposta sostitutiva 15%">
-      <p class="hint">Controllo di coerenza della voce in CU/busta paga: <b>maggiorazioni e indennità per lavoro notturno, festivo, riposi e turni nel 2026</b>, imposta sostitutiva <b>15% fino a 1.500 € annui</b> per dipendenti privati con reddito da lavoro dipendente <b>2025 non superiore a 40.000 €</b>, con esclusioni per alcuni settori. Requisiti propri di questa voce: non usare quelli dei premi o degli incrementi. Documenti per il controllo: CU (voce e imposta trattenuta), buste paga 2026 con le maggiorazioni/indennità distinte dalla retribuzione ordinaria. Punti CU ed esposizione definitivi: istruzioni CU e 730/2027.</p>
+      <p class="hint">Controllo di coerenza della voce in CU/busta paga: <b>maggiorazioni e indennità per lavoro notturno, festivo, riposi e turni nel 2026</b>, imposta sostitutiva <b>15% fino a 1.500 € annui</b> per dipendenti privati con reddito da lavoro dipendente <b>2025 non superiore a 40.000 €</b>, con esclusioni per alcuni settori. <b>Per i lavoratori del turismo e della ristorazione questa imposta del 15% su notturni e turni non si applica:</b> hanno un trattamento integrativo speciale del 15% sulle retribuzioni da gennaio a settembre 2026. Requisiti propri di questa voce: non usare quelli dei premi o degli incrementi. Documenti per il controllo: CU (voce e imposta trattenuta), buste paga 2026 con le maggiorazioni/indennità distinte dalla retribuzione ordinaria. Punti CU ed esposizione definitivi: istruzioni CU e 730/2027.</p>
       <div class="grid2">
         <div><label for="mag-importo">Maggiorazioni e indennità lorde 2026 (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="mag-importo" placeholder="es. 900,00"></div>
         <div><label for="mag-contributi">Contributi obbligatori a tuo carico sulla voce (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="mag-contributi" placeholder="0,00 se l'importo è già netto in CU"></div>
@@ -782,7 +789,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     </div>
 
     <div class="card calc-tool" id="tool-ravvedimento" data-title="⏰ Ravvedimento operoso">
-      <p class="hint">Versamento in ritardo o dimenticato: paghi imposta, sanzione ridotta e interessi legali con modello F24, prima che arrivi un accertamento. Questo calcolatore vale per i pagamenti tardivi o omessi: un reddito dimenticato corretto dopo la scadenza è una dichiarazione infedele, con sanzione base diversa — in quel caso fai verificare i calcoli da un CAF o da un professionista. Gli interessi sono calcolati anno per anno con il tasso legale di ciascun anno (2024: 2,5%, 2025: 2%, 2026: 1,6%); le sanzioni distinguono le violazioni prima e dal 1° settembre 2024. Risultato orientativo: codici tributo e calcolo ufficiale restano quelli dell'Agenzia delle Entrate.</p>
+      <p class="hint"><b>Vale solo per i pagamenti tardivi</b> (omesso o tardivo versamento di un'imposta già dovuta): paghi imposta, sanzione ridotta e interessi legali con modello F24, prima che arrivi un accertamento. <b>Non vale per un reddito dimenticato o una detrazione non spettante corretti dopo la scadenza:</b> quella è una dichiarazione infedele, con sanzione base diversa da quella per omesso versamento usata qui — falla verificare a un CAF o professionista prima di versare. Gli interessi sono calcolati anno per anno con il tasso legale di ciascun anno (2024: 2,5%, 2025: 2%, 2026: 1,6%); le sanzioni distinguono le violazioni prima e dal 1° settembre 2024. Risultato orientativo: codici tributo e calcolo ufficiale restano quelli dell'Agenzia delle Entrate.</p>
       <div class="grid2">
         <div><label for="rav-imposta">Imposta non versata (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="rav-imposta" placeholder="es. 1.000,00"></div>
         <div><label for="rav-tipo">Tipo di tributo</label><select id="rav-tipo"><option value="irpef">IRPEF (saldo/acconti)</option><option value="addizionali">Addizionali regionale/comunale</option><option value="cedolare">Cedolare secca</option><option value="sostitutiva">Imposta sostitutiva</option><option value="altro">Altro tributo</option></select></div>
@@ -803,13 +810,14 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     </div>
 
     <div class="card calc-tool" id="tool-progressi" data-title="💾 Salva e riprendi i progressi">
-      <p class="hint">Salva i progressi in un file sul tuo telefono: quando torni, ricaricalo qui e riprendi dove eri — campi dei calcolatori, risultati, checklist e percorso guidato. Nessun dato viene inviato online.</p>
-      <div class="note"><b>⚠ Il backup dei progressi NON contiene i documenti originali</b> (foto e PDF di CU, scontrini, contratti): nel file JSON restano solo nome e categoria. Conserva i file originali separatamente sul telefono o in una cartella sicura: senza, al ripristino dovrai riallegarli.</div>
+      <p class="hint"><b>Salvataggio automatico attivo:</b> campi dei calcolatori, risultati, checklist, controllo cifre e percorso guidato si salvano da soli in questo browser (localStorage), senza inviare nulla online: chiudi e riapri l'app e riprendi dove eri. Qui sotto puoi anche scaricare una copia in un file — utile se cambi telefono o il browser cancella i dati — e cancellare il salvataggio automatico.</p>
+      <div class="note"><b>⚠ Né il salvataggio automatico né il file di backup contengono i documenti originali</b> (foto e PDF di CU, scontrini, contratti): restano solo nome e categoria. Conserva i file originali separatamente sul telefono o in una cartella sicura: senza, al ripristino dovrai riallegarli. <b>Privacy:</b> il salvataggio automatico resta in questo browser su questo telefono — chiunque apra l'app da qui ritrova i tuoi dati: se il telefono è condiviso, cancella il salvataggio quando hai finito.</div>
       <div class="result show" id="progressi-stato"></div>
-      <button class="btn" onclick="salvaProgressi()">💾 Salva i progressi sul telefono</button>
+      <button class="btn" onclick="salvaProgressi()">💾 Scarica la copia dei progressi (file)</button>
+      <button class="btn secondary" onclick="cancellaSalvataggioAutomatico()">🗑 Cancella il salvataggio automatico</button>
       <label for="progressi-file">Riprendi da un salvataggio precedente</label>
       <input type="file" id="progressi-file" accept=".json,application/json" onchange="riprendiProgressi(event)">
-      <p class="frame-note">Chiudendo o ricaricando la pagina senza salvare, campi e documenti allegati si perdono: l'app prova ad avvisarti prima, ma non tutti i browser e telefoni lo consentono, e il salvataggio resta una tua scelta. Al ripristino l'app controlla formato, versione e contenuto del file e ti mostra un'anteprima (data, campi, checklist) prima di applicarlo: i dati attuali non vengono toccati finché non confermi. Il file di backup non sostituisce l'archivio dei documenti originali.</p>
+      <p class="frame-note">Il salvataggio automatico può essere cancellato dal browser (pulizia dati, navigazione privata, spazio esaurito): per questo la copia in file resta consigliata. Se hai documenti allegati, l'app prova ad avvisarti prima della chiusura perché gli originali non si salvano. Al ripristino da file l'app controlla formato, versione e contenuto e ti mostra un'anteprima (data, campi, checklist) prima di applicarlo: i dati attuali non vengono toccati finché non confermi, e dopo la conferma il salvataggio automatico si aggiorna con i dati ripristinati. Né il salvataggio automatico né il file sostituiscono l'archivio dei documenti originali.</p>
       <div class="result" id="res-progressi"></div>
     </div>
 
@@ -834,8 +842,12 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
         <li>Detrazione per lavoro dipendente/pensione e cuneo fiscale (ulteriore detrazione e somma) nella stima IRPEF.</li>
         <li>Familiari a carico con le regole dal 2025: figli 21–29 anni (oltre solo se disabili), altri familiari solo genitori o nonni conviventi; soglie 2.840,51 €, figli fino a 24 anni 4.000 €.</li>
         <li>Detrazioni affitto per abitazione principale, giovani, studenti e trasferiti.</li>
-        <li>Ravvedimento con interessi separati per anno solare (tasso legale di ciascun anno) e sanzioni distinte per violazioni prima/dal 1° settembre 2024; backup dei progressi con validazione del file e anteprima prima del ripristino.</li>
-        <li>Imposte sostitutive in CU con tre strumenti autonomi e requisiti espliciti: incrementi da rinnovi contrattuali al 5% (reddito da lavoro 2025 fino a 33.000 €), maggiorazioni notturno/festivo/turni al 15% fino a 1.500 € (reddito 2025 fino a 40.000 €, esclusioni di settore), premi di produttività all'1% fino a 5.000 € (settore privato, contratto aziendale/territoriale con obiettivi misurabili, reddito 2025 fino a 80.000 €). Requisito «da verificare» = esito condizionato, mai conferma.</li>
+        <li>Quadro Z per i redditi a tassazione separata (TFR, arretrati di colf, baby-sitter e badanti pagati da chi non fa ritenute): nome e collocazione definitivi da ricontrollare nelle istruzioni 730/2027.</li>
+        <li>Riduzione di 440 € sopra 200.000 € di reddito complessivo: riguarda gli oneri detraibili al 19%, le erogazioni ai partiti politici e i premi assicurativi contro gli eventi calamitosi; spese sanitarie escluse. Sopra 120.000 € restano piene gli interessi sui mutui e le spese sanitarie.</li>
+        <li>Cripto-attività: dal 730/2025 le plusvalenze si dichiarano nel quadro T del 730 e il possesso nel quadro W (non solo nel Modello Redditi PF, quadro RW); aliquota da confermare sulle istruzioni 2027.</li>
+        <li><b>Versione 2 dell'app:</b> salvataggio automatico dei progressi in questo browser (campi, risultati, checklist, percorso guidato; documenti originali esclusi, con pulsante per cancellarlo in Calcola → Progressi), manifest per l'aggiunta alla schermata Home con nome e icona dell'app, e libreria di lettura documenti (OCR) fissata alla versione 5.1.1, così un aggiornamento esterno non cambia il comportamento dell'app da un giorno all'altro.</li>
+        <li>Ravvedimento solo per pagamenti tardivi (omesso versamento), non per redditi dimenticati o altre infedeltà della dichiarazione, che hanno sanzione base diversa da verificare con CAF o professionista; interessi separati per anno solare (tasso legale di ciascun anno) e sanzioni distinte per violazioni prima/dal 1° settembre 2024; backup dei progressi con validazione del file e anteprima prima del ripristino.</li>
+        <li>Imposte sostitutive in CU con tre strumenti autonomi e requisiti espliciti: incrementi da rinnovi contrattuali al 5% (reddito da lavoro 2025 fino a 33.000 €), maggiorazioni notturno/festivo/turni al 15% fino a 1.500 € (reddito 2025 fino a 40.000 €, esclusioni di settore; non per turismo e ristorazione, che hanno un trattamento integrativo speciale del 15% sulle retribuzioni da gennaio a settembre 2026), premi di produttività all'1% fino a 5.000 € (settore privato, contratto aziendale/territoriale con obiettivi misurabili, reddito 2025 fino a 80.000 €). Requisito «da verificare» = esito condizionato, mai conferma.</li>
         <li>730 integrativo: si presenta solo tramite un CAF o un professionista abilitato, non da soli online, ed è ammesso solo con maggior credito, minor debito o imposta invariata. A sfavore (minor credito o maggior debito) si usa il Modello Redditi PF integrativo, con ravvedimento per l'eventuale versamento. Lo strumento Correzione a favore verifica effetto e canale prima di valutare la convenienza.</li>
         <li>Tutti gli strumenti citati nel libro: obbligo e convenienza, simulatore novità, imposte sostitutive in CU (5%, 15%, 1%), spese aggiuntive, confronto prima/dopo, giorni di detrazione, addizionali, donazioni, trattamento integrativo, 8-5-2 per mille, correzione a favore e ravvedimento. Ogni esito dichiara tipo (stima, controllo di coerenza o verifica orientativa), dati usati e limiti; la stessa avvertenza resta nel riepilogo esportato.</li>
       </ul>
@@ -843,7 +855,8 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <ul class="update-list">
         <li>Date definitive di consultazione, invio e scadenza del precompilato.</li>
         <li>Eventuali nuovi codici spesa nei righi E8–E10 e variazioni di tetti o franchigie.</li>
-        <li>Regole su detrazioni per redditi alti e su familiari a carico.</li>
+        <li>Regole su detrazioni per redditi alti e su familiari a carico: è annunciata una ridefinizione del trattamento dei familiari a carico per il 730/2027, contenuto non ancora noto, da ricontrollare sul Capitolo 7 quando escono le istruzioni.</li>
+        <li>Quadro Z (tassazione separata), quadri T e W per le cripto-attività e aliquota sulle plusvalenze da cripto.</li>
         <li>Codice spesa della polizza per persona con disabilità grave (tetto 750 €; nelle edizioni precedenti codice 37) e coefficienti ed esclusioni dei limiti alle detrazioni sopra 75.000 €.</li>
       </ul>
       <button class="btn" onclick="promemoriaAggiornamenti()">🔔 Promemoria: controlla le istruzioni 2027</button>
@@ -908,7 +921,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
     <div class="card doc-panel on" id="panel-archivio">
       <h3>📎 Archivio documenti per detrazione</h3>
       <p class="hint">Scegli la categoria, poi allega foto o PDF (massimo 15 MB per file; i PDF molto lunghi o pesanti possono rallentare la lettura sul telefono).</p>
-      <div class="note" style="margin:4px 0 8px"><b>⚠ Archivio volatile:</b> i documenti restano solo in questa pagina, finché resta aperta. Chiudendola o ricaricandola l'archivio si svuota e i file originali <b>non</b> sono nel backup dei progressi (solo nome e categoria): conserva sempre gli originali separatamente sul telefono.</div>
+      <div class="note" style="margin:4px 0 8px"><b>⚠ Documenti non salvati:</b> i file allegati restano solo in questa pagina, finché resta aperta. Chiudendola o ricaricandola l'archivio si svuota e gli originali <b>non</b> sono né nel salvataggio automatico né nel file dei progressi (solo nome e categoria): conserva sempre gli originali separatamente sul telefono. Campi, checklist e risultati invece si salvano da soli.</div>
       <label for="doc-cat">Categoria del documento</label>
       <select id="doc-cat"></select>
       <label for="doc-file">Foto o PDF del documento</label>
@@ -1194,8 +1207,11 @@ function syncAffitto(mantieni){
 syncAffitto();
 /* Sopra 75.000 euro valgono limiti alle detrazioni (tetto art. 16-ter TUIR);
    sopra 120.000 euro si aggiunge la riduzione progressiva di alcune detrazioni
-   del 19% (art. 15 TUIR, con esclusioni specifiche); sopra 200.000 euro anche
-   la riduzione di 440 euro su specifiche detrazioni individuate dalla norma.
+   del 19% (art. 15 TUIR), ma restano piene gli interessi sui mutui e tutte le
+   spese sanitarie dell'art. 15, comma 1, lettera c) TUIR; sopra 200.000 euro
+   anche la riduzione di 440 euro su oneri detraibili al 19%, erogazioni ai
+   partiti politici e premi assicurativi contro gli eventi calamitosi
+   (spese sanitarie escluse).
    L'app non calcola nessuna di queste riduzioni: avvisa soltanto, in modo
    cumulativo al superamento di ciascuna soglia (Capitolo 6 e Appendice B). */
 function avvisiRedditiAlti(reddito){
@@ -1204,9 +1220,9 @@ function avvisiRedditiAlti(reddito){
   if(reddito>75000)
     avvisi.push(['warn','Sopra 75.000 € di reddito valgono limiti alle detrazioni: la stima potrebbe essere più alta del dovuto. Verifica nel libro o con un CAF.']);
   if(reddito>120000)
-    avvisi.push(['warn','Attenzione: con reddito complessivo superiore a 120.000 euro alcune detrazioni del 19% possono essere ridotte progressivamente. Restano piene gli interessi sui mutui e tutte le spese sanitarie (articolo 15 TUIR). Questa applicazione non determina in modo completo tale riduzione: considera il risultato come indicativo e verifica le istruzioni ufficiali 730/2027 o rivolgiti a un CAF.']);
+    avvisi.push(['warn','Attenzione: con reddito complessivo superiore a 120.000 euro alcune detrazioni del 19% possono essere ridotte progressivamente. Restano piene gli interessi sui mutui e le spese sanitarie: sono escluse dalla riduzione tutte le spese sanitarie dell\'art. 15, comma 1, lettera c) TUIR, oltre agli interessi sui mutui (lettere a, b e comma 1-ter). Questa applicazione non determina in modo completo tale riduzione: considera il risultato come indicativo e verifica le istruzioni ufficiali 730/2027 o rivolgiti a un CAF.']);
   if(reddito>200000)
-    avvisi.push(['warn','Attenzione: per redditi complessivi superiori a 200.000 euro è prevista una riduzione di 440 euro su specifiche detrazioni individuate dalla normativa. Non si applica indistintamente a tutte le detrazioni. Questa applicazione non calcola tale riduzione: il risultato potrebbe quindi non coincidere con quello della dichiarazione. Verifica modello e istruzioni ufficiali 730/2027.']);
+    avvisi.push(['warn','Attenzione: per redditi complessivi superiori a 200.000 euro è prevista una riduzione di 440 euro che riguarda gli oneri detraibili al 19%, le erogazioni ai partiti politici e i premi assicurativi contro gli eventi calamitosi; le spese sanitarie sono escluse. Non si applica indistintamente a tutte le detrazioni. Questa applicazione non calcola tale riduzione: il risultato potrebbe quindi non coincidere con quello della dichiarazione. Verifica modello e istruzioni ufficiali 730/2027.']);
   return avvisi;
 }
 function calcAffitto(){
@@ -1593,7 +1609,7 @@ function calcIrpef(){
   var escluse=['acconti futuri da versare per l\'anno prossimo (li calcola il prospetto 730-3)',
     'cedolare secca e imposte sostitutive, se non inserite tra gli altri conguagli',
     'crediti, eccedenze e conguagli non inseriti nei campi qui sopra',
-    'limiti alle detrazioni sopra 75.000 €, riduzione progressiva di alcune detrazioni del 19% sopra 120.000 € e riduzione di 440 euro su specifiche detrazioni sopra 200.000 € di reddito complessivo, se applicabili: l\'app li segnala ma non li calcola'];
+    'limiti alle detrazioni sopra 75.000 €, riduzione progressiva di alcune detrazioni del 19% sopra 120.000 € (restano piene interessi sui mutui e spese sanitarie) e riduzione di 440 euro sopra 200.000 € di reddito complessivo su oneri al 19%, erogazioni ai partiti e premi contro eventi calamitosi, spese sanitarie escluse, se applicabili: l\'app li segnala ma non li calcola'];
   if(mancanti.length)checks.push(['warn','Dati mancanti: '+mancanti.join('; ')+'. Il saldo cambia se li inserisci.']);
   var nomeLavoro=tipo==='pensione'?'Detrazione pensione':(tipo==='dipendente'?'Detrazione lavoro dipendente':'Detrazione lavoro/pensione');
   show('res-irpef','<div>'+(saldo>=0?'💚 Saldo indicativo a rimborso':'🔴 Saldo indicativo a debito')+'</div><div class="big">'+eur(Math.abs(saldo))+'</div>'+
@@ -1641,7 +1657,7 @@ function calcObbligo(){
     modello='Con partita IVA, redditi d\'impresa o partecipazioni il 730 non basta: serve il Modello Redditi Persone Fisiche.';
     checks.push(['warn','Se hai anche un lavoro dipendente, i redditi da CU confluiscono comunque nella dichiarazione: non farne due separate.']);}
   else if(sit==='estero'){verdetto='🔴 Dichiarazione obbligatoria — attenzione all\'estero';
-    modello='Redditi o investimenti all\'estero vanno dichiarati (spesso con il quadro RW del Modello Redditi PF, anche solo per il monitoraggio); chi non è residente in Italia non usa il 730.';
+    modello='Redditi o investimenti all\'estero vanno dichiarati (con il quadro W del 730 per il possesso di cripto-attività (plusvalenze nel quadro T) o il quadro RW del Modello Redditi PF, anche solo per il monitoraggio); chi non è residente in Italia non usa il 730.';
     checks.push(['warn','Conti e investimenti all\'estero possono richiedere IVIE/IVAFE e monitoraggio anche se non producono reddito: è un caso da professionista.']);}
   else if(sit==='piu'){verdetto='🟠 Molto probabilmente obbligatoria';
     modello='Con più CU e nessun conguaglio unico, detrazioni e ritenute vanno ricalcolate sul reddito complessivo: in genere la dichiarazione è obbligatoria, salvo soglie di esonero molto basse.';
@@ -1810,7 +1826,7 @@ function calcMaggiorazioni(){
      ['mag-req-settore','settore non escluso dall\'agevolazione','il tuo settore è escluso dall\'agevolazione'],
      ['mag-req-rinuncia','nessuna rinuncia scritta all\'imposta sostitutiva','hai rinunciato per iscritto all\'imposta sostitutiva',true]],
    documenti:'CU con voce e imposta trattenuta, buste paga 2026 con maggiorazioni/indennità distinte dalla retribuzione ordinaria.',
-   nota:'aliquota 15% fino a 1.500 € annui su maggiorazioni e indennità per notturno, festivo, riposi e turni, reddito da lavoro 2025 entro 40.000 € ed esclusioni di settore da verificare.',
+   nota:'aliquota 15% fino a 1.500 € annui su maggiorazioni e indennità per notturno, festivo, riposi e turni, reddito da lavoro 2025 entro 40.000 € ed esclusioni di settore da verificare; non si applica a turismo e ristorazione, che hanno un trattamento integrativo speciale del 15% sulle retribuzioni da gennaio a settembre 2026.',
    rigo:'Certificazione Unica — maggiorazioni notturno/festivo/turni (15%)'});
 }
 function calcSostitutive(){
@@ -2092,7 +2108,7 @@ function calcCorrezione(){
     return show('res-correzione','<div>⛔ <b>Correzione a sfavore: il 730 integrativo non è ammesso</b></div>'+
       checksHtml([
         ['bad','Il 730 integrativo è ammesso solo con maggior credito, minor debito o imposta invariata, e si presenta solo tramite un CAF o un professionista abilitato: non da soli online e mai per un minor credito o un maggior debito.'],
-        ['warn','Per correggere a sfavore (reddito dimenticato, detrazione non spettante) usa il Modello Redditi PF integrativo e versa l\'eventuale differenza con ravvedimento operoso: correggere comunque conviene, per ridurre sanzioni e interessi.'],
+        ['warn','Per correggere a sfavore (reddito dimenticato, detrazione non spettante) usa il Modello Redditi PF integrativo e versa l\'eventuale differenza con ravvedimento operoso (il calcolatore Ravvedimento vale solo per il pagamento tardivo: per un reddito dimenticato la sanzione da dichiarazione infedele è diversa, da verificare con CAF o professionista): correggere comunque conviene, per ridurre sanzioni e interessi.'],
         ['warn','Qui non c\'è un recupero da confrontare col costo: questo strumento valuta solo le correzioni a favore. Per sanzione e interessi usa lo strumento Ravvedimento.']
       ])+
       refHtml('Modello Redditi PF integrativo / ravvedimento','Capitolo 10 — Hai sbagliato? Come correggere'));
@@ -2196,6 +2212,7 @@ function calcRavvedimento(){
     checks.push(['','Il ritardo attraversa '+intAnni.dettaglio.length+' anni solari: gli interessi sono calcolati separatamente per ciascun anno con il suo tasso legale, come vedi nel dettaglio qui sopra.']);
   if(intAnni.dettaglio.some(function(d){return d.tassoInserito}))
     checks.push(['warn','Per gli anni dal 2027 in poi il tasso legale non è ancora noto: ho usato quello inserito da te ('+pct(tassoFuturo)+'). Ricontrollalo quando viene pubblicato.']);
+  checks.push(['warn','Questo calcolo vale solo per pagamenti tardivi (omesso versamento): se correggi un reddito dimenticato o un\'altra infedeltà della dichiarazione, la sanzione base è diversa e va verificata con CAF o professionista.']);
   checks.push(['warn','Risultato orientativo, non calcolo ufficiale: versa con modello F24 usando i codici tributo di imposta, sanzione e interessi specifici per questo tributo (elenco sul sito dell\'Agenzia delle Entrate o tramite CAF). Il ravvedimento non è più possibile dopo la notifica di un accertamento o di un avviso bonario per la stessa violazione.']);
   var righeAnni=intAnni.dettaglio.map(function(d){
     return '<tr><td>Interessi '+d.anno+' ('+pct(d.tasso)+(d.tassoInserito?', tasso inserito':'')+' × '+d.giorni+'/365)</td><td>'+eur(d.interessi)+'</td></tr>';
@@ -2264,6 +2281,9 @@ var QUADRI={
   'Serve solo se vuoi usare il credito in compensazione invece del rimborso.','Capitolo 8 — Il numero finale'],
  'Quadro K':['Comunicazione dell\'amministratore di condominio: dati degli interventi sulle parti comuni (ristrutturazione e risparmio energetico) e quote dei condomini.',
   'Lo compila chi amministra il condominio. Se sei un condomino, la tua quota va nel Quadro E, sezioni III o IV, con la certificazione dell\'amministratore.','Capitolo 2 — Il precompilato'],
+ 'Quadro T':['Plusvalenze da cripto-attività: dal 730/2025 si dichiarano qui, nel 730 (non solo nel Modello Redditi PF).','Controlla: plusvalenze realizzate nel 2026 e aliquota da confermare sulle istruzioni 2027; il possesso va nel quadro W.','Appendice E — Domande frequenti'],
+ 'Quadro W':['Possesso di cripto-attività (e monitoraggio delle attività estere nel 730).','Controlla: saldi e possesso al 31 dicembre; per le plusvalenze realizzate usa il quadro T. Se usi il Modello Redditi PF, il quadro corrispondente è l\'RW.','Appendice E — Domande frequenti'],
+ 'Quadro Z':['Redditi a tassazione separata: TFR, arretrati di colf, baby-sitter e badanti pagati da chi non fa ritenute.','Controlla: importi a tassazione separata da CU o certificazioni; nome e collocazione definitivi da ricontrollare nelle istruzioni 730/2027.','Capitolo 1 — Leggere la CU · Capitolo 4 — Senza lavoro'],
  '730-3':['Prospetto di liquidazione: il calcolo finale con rimborso o debito.','Controlla: imposta netta, ritenute, conguaglio e acconti per l\'anno prossimo prima di inviare.','Capitolo 8 — Il numero finale · Capitolo 9 — Premi «Invia»']
 };
 var chips=document.getElementById('quadri');
@@ -2296,7 +2316,7 @@ function cercaRigo(v){
         else if((n>=1&&n<=14)||(n>=21&&n<=36)||n===71||n===72||(n>=81&&n<=83)||n===91||n===92)k='Quadro E';
       }else{
         k={A:'Quadro A',B:'Quadro B',C:'Quadro C',D:'Quadro D',E:'Quadro E',
-           F:'Quadro F',G:'Quadro G',I:'Quadro I',K:'Quadro K'}[lettera]||null;
+           F:'Quadro F',G:'Quadro G',I:'Quadro I',K:'Quadro K',T:'Quadro T',W:'Quadro W',Z:'Quadro Z'}[lettera]||null;
       }
       if(v==='E1')extra=' Rigo E1: spese mediche (usa il calcolatore spese mediche).';
       if(v==='E7')extra=' Rigo E7: interessi mutuo prima casa.';
@@ -2446,7 +2466,7 @@ function renderDocumenti(){
   CATEGORIE.forEach(function(c,i){if(i<CATEGORIE.length-1&&!presenti[i])mancanti.push(c)});
   var stato=document.getElementById('doc-stato');
   if(documenti.length){
-    stato.innerHTML='<ul class="checks"><li class="warn">'+documenti.length+' document'+(documenti.length===1?'o allegato':'i allegati')+' solo in questa sessione: chiudendo o ricaricando la pagina l\'archivio si svuota e gli originali non sono nel backup dei progressi.</li>'+
+    stato.innerHTML='<ul class="checks"><li class="warn">'+documenti.length+' document'+(documenti.length===1?'o allegato':'i allegati')+' solo in questa sessione: chiudendo o ricaricando la pagina l\'archivio si svuota e gli originali non sono né nel salvataggio automatico né nel file dei progressi.</li>'+
       mancanti.map(function(c){return '<li class="warn">Nessun documento per «'+c[0]+'» ('+c[1]+'): se ti riguarda, allegalo prima di inviare.</li>'}).join('')+'</ul>';
   } else stato.innerHTML='';
 }
@@ -2620,6 +2640,14 @@ var CALCDOCS={
   dests:[{id:'imponibile',label:'Reddito imponibile',field:'irp-imponibile'},{id:'complessivo',label:'Reddito complessivo',field:'irp-complessivo'},{id:'lavoro',label:'Reddito da lavoro dipendente',field:'irp-lavoro'},{id:'ritenute',label:'Ritenute IRPEF versate',field:'irp-ritenute'},{id:'detrazioni',label:'Altre detrazioni (senza lavoro/cuneo)',field:'irp-detrazioni'}]}
 };
 var ALTRE_CAT={trasporto:4,mutuo:3,veterinarie:6,scolastiche:5,assicurazione:7,nonauto:7,disabilita:7,assistenza:10};
+/* Lettura OCR: versione FISSATA (niente @latest ne intervalli): libreria,
+   worker e dati lingua sono sempre gli stessi, cosi un aggiornamento
+   esterno non cambia il comportamento dell'app. Per aggiornarla si cambia
+   qui la versione e si ritesta la lettura dei documenti. */
+var TESSERACT_VERSIONE='5.1.1';
+var TESSERACT_JS='https://cdn.jsdelivr.net/npm/tesseract.js@'+TESSERACT_VERSIONE+'/dist/tesseract.min.js';
+var TESSERACT_WORKER='https://cdn.jsdelivr.net/npm/tesseract.js@'+TESSERACT_VERSIONE+'/dist/worker.min.js';
+var TESSERACT_LANG='https://tessdata.projectnaptha.com/4.0.0';
 var libCache={};
 function loadLib(src){
   if(!libCache[src])libCache[src]=new Promise(function(res,rej){
@@ -2670,10 +2698,13 @@ function leggiTestoDocumento(file,onProgress){
       return Promise.all(pagine).then(function(t){return t.join('\n')});
     });
   }
-  return loadLib('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js').then(function(){
-    return window.Tesseract.recognize(file,'ita',{logger:function(msg){
-      if(msg.status==='recognizing text'&&onProgress)onProgress(Math.round(msg.progress*100));
-    }});
+  return loadLib(TESSERACT_JS).then(function(){
+    return window.Tesseract.recognize(file,'ita',{
+      workerPath:TESSERACT_WORKER,
+      langPath:TESSERACT_LANG,
+      logger:function(msg){
+        if(msg.status==='recognizing text'&&onProgress)onProgress(Math.round(msg.progress*100));
+      }});
   }).then(function(r){return r.data.text});
 }
 
@@ -2686,7 +2717,7 @@ document.querySelectorAll('.doccalc').forEach(function(box){
     '<button type="button" class="btn dc-apply">Usa queste somme e calcola</button>'+
     '<p class="dc-msg"></p>'+
     '<p class="frame-note"><b>Individuazione assistita degli importi:</b> ti mostro gli importi trovati nel documento, ordinati dal più probabile (totale, importo pagato…), e nelle somme entra solo quello che confermi tu toccandolo — niente viene conteggiato di nascosto. Prima di confermare confronta importo, descrizione e beneficiario: la preselezione può proporre date, codici o totali parziali. Poi applico somme, franchigie e tetti e ti segnalo i requisiti ancora da confermare: se un requisito non è verificato, il risultato è indicato come condizionato; nella sezione Documenti puoi anche confrontare ogni cifra con quella scritta nel 730.</p>'+
-    '<p class="frame-note"><b>Privacy e connessione:</b> i documenti sono elaborati sul tuo telefono e non vengono inviati da nessuna parte. La prima lettura però richiede internet: l\'app scarica le librerie di lettura PDF/OCR da CDN esterni (cdnjs e jsDelivr) — vengono scaricati solo gli strumenti, mai i tuoi documenti. Senza connessione questa funzione non è disponibile e l\'app non è completamente offline. <b>⚠ I documenti allegati restano solo in questa pagina:</b> chiudendola o ricaricandola si perdono e non sono nel backup dei progressi.</p></details>';
+    '<p class="frame-note"><b>Privacy e connessione:</b> i documenti sono elaborati sul tuo telefono e non vengono inviati da nessuna parte. La prima lettura però richiede internet: l\'app scarica le librerie di lettura PDF/OCR da CDN esterni (cdnjs e jsDelivr) — vengono scaricati solo gli strumenti, mai i tuoi documenti. Senza connessione questa funzione non è disponibile e l\'app non è completamente offline. <b>⚠ I documenti allegati restano solo in questa pagina:</b> chiudendola o ricaricandola si perdono e non sono né nel salvataggio automatico né nel file dei progressi (le somme confermate nei campi invece si salvano da sole).</p></details>';
   var input=box.querySelector('input[type=file]'),docsEl=box.querySelector('.dc-docs'),
       entriesEl=box.querySelector('.dc-entries'),totalsEl=box.querySelector('.dc-totals'),
       msgEl=box.querySelector('.dc-msg'),entries=[];
@@ -2878,7 +2909,7 @@ function renderGuida(){
   var fatti=passi.filter(function(p,i){return passiFatti[profiloId+':'+i]}).length;
   if(passoIdx>=passi.length){
     area.innerHTML='<div class="guide-step"><h4>🎉 Percorso completato</h4><p>Hai fatto '+fatti+' passi su '+passi.length+
-      ' per il profilo '+esc(PROFILI[profiloId].nome)+'. Salva i progressi o esporta il riepilogo finale prima di inviare il 730.</p></div>'+
+      ' per il profilo '+esc(PROFILI[profiloId].nome)+'. I progressi sono salvati automaticamente su questo telefono: esporta anche il riepilogo finale o la copia in file prima di inviare il 730.</p></div>'+
       '<div class="guide-nav"><button class="btn secondary" onclick="passoIdx=0;renderGuida()">↺ Ricomincia</button>'+
       '<button class="btn" onclick="apriStrumento(\'riepilogo\');aggiornaAnteprimaRiepilogo()">⬇️ Riepilogo finale</button></div>';
     return;
@@ -2915,11 +2946,88 @@ function avantiGuida(fatto){
 function indietroGuida(){if(passoIdx>0)passoIdx--;renderGuida()}
 renderGuida();
 
-/* ---- avviso prima di chiudere/ricaricare con dati o documenti non salvati ---- */
+/* ---- salvataggio automatico in questo browser (localStorage) ----
+   Stesso formato del file dei progressi (raccogliProgressi/validaBackup):
+   campi, risultati, checklist, controllo cifre e percorso guidato si
+   salvano da soli a ogni modifica e si ripristinano all'apertura.
+   I documenti originali NON entrano nel salvataggio (solo nome e
+   categoria): per quelli resta l'avviso prima della chiusura.
+   Se il browser blocca o cancella il salvataggio (navigazione privata,
+   pulizia dati, spazio esaurito) l'app lo segnala e resta la copia
+   in file. Il pulsante in Progressi cancella il salvataggio e lo
+   sospende finche l'utente non modifica di nuovo un campo. */
+var CHIAVE_AUTOSAVE='730-in-2-ore:progressi:v2';
 var datiNonSalvati=false;
-document.addEventListener('input',function(){datiNonSalvati=true});
-document.addEventListener('change',function(){datiNonSalvati=true});
+var autosaveTimer=null,autosaveUltimo=null,autosaveErrore=false,autosaveSospeso=false;
+function salvaAutomatico(){
+  if(autosaveSospeso)return false;
+  try{
+    localStorage.setItem(CHIAVE_AUTOSAVE,JSON.stringify(raccogliProgressi()));
+    autosaveUltimo=new Date();autosaveErrore=false;datiNonSalvati=false;
+    aggiornaStatoProgressi();
+    return true;
+  }catch(e){
+    autosaveErrore=true;datiNonSalvati=true;
+    aggiornaStatoProgressi();
+    return false;
+  }
+}
+function programmaAutosave(){
+  if(autosaveSospeso)return;
+  if(autosaveTimer)clearTimeout(autosaveTimer);
+  autosaveTimer=setTimeout(function(){autosaveTimer=null;salvaAutomatico()},500);
+}
+function scaricaAutosave(){
+  if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null;salvaAutomatico()}
+}
+function cancellaSalvataggioAutomatico(){
+  autosaveSospeso=true;
+  if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null}
+  try{localStorage.removeItem(CHIAVE_AUTOSAVE)}catch(e){}
+  autosaveUltimo=null;autosaveErrore=false;datiNonSalvati=true;
+  show('res-progressi','🗑 <b>Salvataggio automatico cancellato</b> da questo browser. I dati che vedi ora restano solo in questa pagina: chiudendola si perdono, a meno che tu non scarichi la copia in file. Se modifichi di nuovo un campo, il salvataggio automatico riparte.');
+  aggiornaStatoProgressi();
+}
+function ripristinaAutomatico(){
+  var testo=null;
+  try{testo=localStorage.getItem(CHIAVE_AUTOSAVE)}catch(e){autosaveErrore=true}
+  if(!testo){aggiornaStatoProgressi();return}
+  var grezzo=null;
+  try{grezzo=JSON.parse(testo)}catch(e){}
+  var esito=grezzo?validaBackup(grezzo):{errore:'contenuto non leggibile'};
+  if(esito.errore){
+    /* Salvataggio danneggiato o di una versione piu recente: non lo
+       applico e non lo sovrascrivo finche l'utente non modifica un campo. */
+    autosaveSospeso=true;autosaveErrore=true;
+    var b=document.getElementById('autosave-banner');
+    if(b)b.innerHTML='<b>⚠ Salvataggio automatico non ripristinato:</b> '+esc(esito.errore)+'. Parti da zero modificando un campo (il vecchio salvataggio verrà sostituito), oppure ricarica la copia in file da Progressi.';
+    aggiornaStatoProgressi();
+    return;
+  }
+  var d=esito.dati;
+  applicaProgressi(d);
+  autosaveUltimo=d.salvatoIl?new Date(d.salvatoIl):null;
+  datiNonSalvati=false;
+  var quando=autosaveUltimo?autosaveUltimo.toLocaleString('it-IT'):'';
+  var banner=document.getElementById('autosave-banner');
+  if(banner)banner.innerHTML='<b>↩ Progressi ripristinati automaticamente</b>'+(quando?' dal salvataggio del '+esc(quando):'')+': campi, risultati, checklist e percorso guidato sono tornati dov\'erano e continueranno a salvarsi da soli su questo telefono.'+
+    (documentiSalvati.length?' <b>⚠ I documenti originali non erano nel salvataggio</b> ('+documentiSalvati.length+' da riallegare se ti servono): conserva gli originali separatamente.':' <b>⚠ I documenti originali allegati non si salvano:</b> conserva gli originali separatamente.')+
+    ' Per cancellare tutto: Progressi → Cancella il salvataggio automatico.';
+  show('res-progressi','↩ <b>Progressi ripristinati automaticamente</b>'+(quando?' dal salvataggio del '+esc(quando):'')+' su questo telefono: non serve ricaricare il file. La copia in file resta utile come sicurezza e per cambiare telefono.');
+  aggiornaStatoProgressi();
+}
+document.addEventListener('input',function(){autosaveSospeso=false;datiNonSalvati=true;programmaAutosave()});
+document.addEventListener('change',function(){autosaveSospeso=false;datiNonSalvati=true;programmaAutosave()});
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.calc-tool .btn,#panel-cifre .btn,.task,#profile-grid button,.dc-chips button,.dc-entry .del'))
+    setTimeout(function(){datiNonSalvati=true;programmaAutosave()},0);
+});
+window.addEventListener('pagehide',scaricaAutosave);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')scaricaAutosave();
+});
 window.addEventListener('beforeunload',function(e){
+  scaricaAutosave();
   if(datiNonSalvati||documenti.length){e.preventDefault();e.returnValue='';}
 });
 
@@ -2956,7 +3064,11 @@ function aggiornaStatoProgressi(){
     '<li>'+nCampi+' campi compilati nei calcolatori</li>'+
     '<li>Checklist: '+nCheck+' di '+s.checklist.length+' punti completati</li>'+
     '<li>'+(profiloId?'Percorso guidato: '+esc(PROFILI[profiloId].nome)+', passo '+(Math.min(passoIdx+1,PROFILI[profiloId].passi.length))+' di '+PROFILI[profiloId].passi.length:'Percorso guidato non ancora iniziato')+'</li>'+
-    '<li>'+documenti.length+' documenti allegati in questa sessione'+(documenti.length?' — <b>non entrano nel backup</b>: conserva gli originali separatamente':'')+'</li></ul>';
+    '<li>'+documenti.length+' documenti allegati in questa sessione'+(documenti.length?' — <b>non entrano nel salvataggio</b>: conserva gli originali separatamente':'')+'</li>'+
+    '<li>'+(autosaveErrore?'<b>⚠ Salvataggio automatico non disponibile o non ripristinato in questo browser</b> (navigazione privata, dati cancellati o salvataggio non valido): scarica la copia in file per non perdere i progressi'
+      :autosaveSospeso?'Salvataggio automatico <b>sospeso</b> (cancellato da te): riparte appena modifichi un campo'
+      :autosaveUltimo?'💾 Salvataggio automatico attivo su questo telefono · ultimo salvataggio: '+esc(autosaveUltimo.toLocaleString('it-IT'))
+      :'💾 Salvataggio automatico attivo su questo telefono: si attiva alla prima modifica')+'</li></ul>';
 }
 /* Schema del backup: versione 2 (la 1 resta leggibile, con le migrazioni
    dei campi rinominati). Il ripristino valida struttura, tipi e dimensioni
@@ -3054,9 +3166,11 @@ function validaBackup(s){
 function salvaProgressi(){
   var s=raccogliProgressi();
   scaricaBlob(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),'progressi-730.json');
+  autosaveSospeso=false;salvaAutomatico();
   datiNonSalvati=false;
   show('res-progressi','✅ <b>Progressi salvati</b> nel file <b>progressi-730.json</b> sul telefono (formato versione '+VERSIONE_BACKUP+'). Quando torni, ricaricalo qui sotto: vedrai un\'anteprima prima del ripristino.'+
-    (documenti.length?'<br>⚠ <b>'+documenti.length+' document'+(documenti.length===1?'o allegato non è':'i allegati non sono')+' nel backup</b> (solo nome e categoria): conserva i file originali separatamente, altrimenti al ripristino dovrai riallegarli.':''));
+    (documenti.length?'<br>⚠ <b>'+documenti.length+' document'+(documenti.length===1?'o allegato non è':'i allegati non sono')+' nel backup</b> (solo nome e categoria): conserva i file originali separatamente, altrimenti al ripristino dovrai riallegarli.':'')+
+    '<br>💾 Il salvataggio automatico su questo telefono è aggiornato con gli stessi dati.');
   aggiornaStatoProgressi();
 }
 function riprendiProgressi(e){
@@ -3114,9 +3228,7 @@ function impostaCampoSalvato(id,valore){
   el.value=(v!==null&&!isNaN(v))?fmtImporto(v):valore;
   return true;
 }
-function confermaRipristino(){
-  var s=backupInAttesa;backupInAttesa=null;
-  if(!s)return;
+function applicaProgressi(s){
   /* Salvataggi vecchi (versione 1): un solo campo reddito -> copialo nelle
      tre basi separate, da ricontrollare perche possono differire. */
   if(s.campi['irp-reddito']&&!s.campi['irp-imponibile']){
@@ -3164,9 +3276,17 @@ function confermaRipristino(){
     });
     renderGuida();
   }
+  aggiornaStatoProgressi();
+  return ignorati;
+}
+function confermaRipristino(){
+  var s=backupInAttesa;backupInAttesa=null;
+  if(!s)return;
+  var ignorati=applicaProgressi(s);
+  autosaveSospeso=false;salvaAutomatico();
   var quando=s.salvatoIl?new Date(s.salvatoIl).toLocaleString('it-IT'):'';
   show('res-progressi','✅ <b>Progressi ripresi</b>'+(quando?' dal salvataggio del '+esc(quando):'')+
-    ' (formato versione '+s.versione+'): campi, checklist, risultati e percorso guidato sono tornati dov\'erano.'+
+    ' (formato versione '+s.versione+'): campi, checklist, risultati e percorso guidato sono tornati dov\'erano e il salvataggio automatico su questo telefono è aggiornato.'+
     (ignorati?'<br>⚠ '+ignorati+' valori non validi o sconosciuti sono stati ignorati.':'')+
     (documentiSalvati.length?'<br>📎 <b>I documenti originali non erano nel backup</b>: da riallegare se ti servono: '+documentiSalvati.map(function(d){return esc(d.nome)}).join(', ')+'.':''));
   aggiornaStatoProgressi();
@@ -3422,6 +3542,8 @@ CHAPTERS.forEach(function(c,i){
   };
   chaptersEl.appendChild(b);chaptersEl.appendChild(detail);
 });
+/* All'apertura: ripristina il salvataggio automatico, se presente. */
+ripristinaAutomatico();
 function apriCollegatoCapitolo(tipo,destinazione){
   tornaGuidata=false;
   if(tipo==='tool'||tipo==='profilo'){
