@@ -498,7 +498,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
         <p class="frame-note">Inserisci la spesa di ciascun beneficiario: il tetto si applica persona per persona, prima di sommare. Se una persona ha speso più del tetto, la parte in più non si detrae anche se il totale sta sotto.</p>
       </div>
       <div>
-        <label for="alt-reddito" id="alt-reddito-label">Il tuo reddito complessivo 2026 (€) — facoltativo, per l'avviso sui limiti alle detrazioni sopra 75.000 €</label>
+        <label for="alt-reddito" id="alt-reddito-label">Il tuo reddito complessivo 2026 (€) — facoltativo, per gli avvisi sui limiti alle detrazioni sopra 75.000, 120.000 e 200.000 €</label>
         <input type="text" inputmode="decimal" autocomplete="off" id="alt-reddito" placeholder="es. 28.000,00">
       </div>
       <div class="cond" id="alt-assistenza-fields">
@@ -1192,12 +1192,22 @@ function syncAffitto(mantieni){
   associaEtichette();
 }
 syncAffitto();
-/* Sopra 75.000 euro valgono limiti alle detrazioni (tetto art. 16-ter TUIR e,
-   sopra 120.000 euro, riduzione delle detrazioni al 19%): non li calcolo, avviso. */
-function avvisoRedditiAlti(reddito){
-  return (reddito!==null&&reddito>75000)
-    ? ['warn','Sopra 75.000 € di reddito valgono limiti alle detrazioni: la stima potrebbe essere più alta del dovuto. Verifica nel libro o con un CAF.']
-    : null;
+/* Sopra 75.000 euro valgono limiti alle detrazioni (tetto art. 16-ter TUIR);
+   sopra 120.000 euro si aggiunge la riduzione progressiva di alcune detrazioni
+   del 19% (art. 15 TUIR, con esclusioni specifiche); sopra 200.000 euro anche
+   la riduzione di 440 euro su specifiche detrazioni individuate dalla norma.
+   L'app non calcola nessuna di queste riduzioni: avvisa soltanto, in modo
+   cumulativo al superamento di ciascuna soglia (Capitolo 6 e Appendice B). */
+function avvisiRedditiAlti(reddito){
+  var avvisi=[];
+  if(reddito===null||reddito===undefined||isNaN(reddito))return avvisi;
+  if(reddito>75000)
+    avvisi.push(['warn','Sopra 75.000 € di reddito valgono limiti alle detrazioni: la stima potrebbe essere più alta del dovuto. Verifica nel libro o con un CAF.']);
+  if(reddito>120000)
+    avvisi.push(['warn','Attenzione: con reddito complessivo superiore a 120.000 euro alcune detrazioni del 19% possono essere ridotte progressivamente. Sono previste esclusioni specifiche (tra cui gli interessi sui mutui e le spese sanitarie sostenute per patologie che danno diritto all\'esenzione dalla partecipazione alla spesa sanitaria). Questa applicazione non determina in modo completo tale riduzione: considera il risultato come indicativo e verifica le istruzioni ufficiali 730/2027 o rivolgiti a un CAF.']);
+  if(reddito>200000)
+    avvisi.push(['warn','Attenzione: per redditi complessivi superiori a 200.000 euro è prevista una riduzione di 440 euro su specifiche detrazioni individuate dalla normativa. Non si applica indistintamente a tutte le detrazioni. Questa applicazione non calcola tale riduzione: il risultato potrebbe quindi non coincidere con quello della dichiarazione. Verifica modello e istruzioni ufficiali 730/2027.']);
+  return avvisi;
 }
 function calcAffitto(){
   if(!importiValidi(['aff-reddito','aff-canone','aff-giorni','aff-perc'],'res-affitto'))return;
@@ -1255,7 +1265,7 @@ function calcAffitto(){
     detr*=quota;
     checks.push(['warn','Requisiti: trasferimento per lavoro ad almeno 100 km e in altra regione, primi 3 anni.']);
   }
-  var avvisoAff=avvisoRedditiAlti(reddito); if(avvisoAff)checks.push(avvisoAff);
+  checks.push.apply(checks,avvisiRedditiAlti(reddito));
   var reqAff=['aff-req1','aff-req2'].concat(AFF_REQ[tipo][2]?['aff-req3']:[])
     .map(function(id){return document.getElementById(id).value});
   var titoloAff='Detrazione affitto stimata';
@@ -1352,7 +1362,7 @@ function calcFamiliari(){
   if(aCarico&&detr===0&&motivo)
     checks.push(['warn','Attenzione: può restare fiscalmente a carico per altre agevolazioni (es. spese mediche sostenute per lui/lei), anche senza detrazione per carichi.']);
   checks.push(['warn','Essere fiscalmente a carico non implica automaticamente il diritto a ogni detrazione: ogni agevolazione ha le sue condizioni (età, convivenza, residenza, ripartizione tra genitori, mesi effettivi).']);
-  var avvisoFam=avvisoRedditiAlti(mio); if(avvisoFam)checks.push(avvisoFam);
+  checks.push.apply(checks,avvisiRedditiAlti(mio));
   if(detr>0)checks.push(['warn','Risultato indicativo: potrebbe non includere tutte le maggiorazioni (in particolare quelle per il coniuge in specifiche fasce di reddito) o condizioni particolari previste dalla normativa. Per la detrazione effettiva verifica istruzioni ufficiali del 730 e prospetto di calcolo: non è un importo definitivo.']);
   var righe='<table><tr><td>Reddito del familiare</td><td>'+eur(reddito)+'</td></tr>'+
     '<tr><td>Soglia per essere a carico</td><td>'+eur(soglia)+'</td></tr>'+
@@ -1408,7 +1418,7 @@ function syncAltre(mantieni){
   document.getElementById('alt-assistenza-fields').classList.toggle('on',t==='assistenza');
   document.getElementById('alt-reddito-label').textContent=(t==='assistenza')
     ?'Il tuo reddito complessivo 2026 (€) — requisito: non oltre 40.000 €'
-    :'Il tuo reddito complessivo 2026 (€) — facoltativo, per l\'avviso sui limiti alle detrazioni sopra 75.000 €';
+    :'Il tuo reddito complessivo 2026 (€) — facoltativo, per gli avvisi sui limiti alle detrazioni sopra 75.000, 120.000 e 200.000 €';
   document.getElementById('alt-req-note').textContent=ALT_REQ_NOTE[t]||'';
   document.getElementById('alt-scolastiche-note').classList.toggle('on',t==='scolastiche');
   if(perPersona)renderBeneficiari();
@@ -1475,7 +1485,7 @@ function calcAltre(){
   }else if(detr>0)checks.push(['','Requisiti confermati da te. Pagamento con mezzi tracciabili e ricevuta intestata a te (o al familiare a carico, dove previsto).']);
   /* Per l'assistenza sopra 75.000 euro vale gia il blocco dei 40.000: l'avviso
      sui limiti alle detrazioni serve per le altre voci. */
-  if(tipo!=='assistenza'){var avvisoAlt=avvisoRedditiAlti(redditoAlt); if(avvisoAlt)checks.push(avvisoAlt);}
+  if(tipo!=='assistenza')checks.push.apply(checks,avvisiRedditiAlti(redditoAlt));
   if(tipo==='scolastiche')checks.push(['warn','Non cumulabilità: per lo stesso alunno questa detrazione non è cumulabile con quella per le erogazioni liberali agli istituti scolastici finalizzate all\'ampliamento dell\'offerta formativa. Verifica la natura della spesa e scegli un solo trattamento, senza detrarre due volte la stessa situazione.']);
   var righe=spese.map(function(v,i){
     return '<tr><td>'+etichette[i]+' — spesa / ammessa (tetto '+eur(tetto)+')</td><td>'+eur(v)+' / '+eur(ammesse[i])+'</td></tr>';
@@ -1578,12 +1588,12 @@ function calcIrpef(){
   if(detrTot>lorda) checks.push(['warn','Detrazioni ('+eur(detrTot)+') superiori all\'imposta lorda ('+eur(lorda)+'): l\'eccedenza di '+eur(detrTot-lorda)+' in genere va persa (capienza fiscale), salvo detrazioni rimborsabili specifiche.']);
   if(altre>0)checks.push(['warn','Nelle «Altre detrazioni» non deve esserci la detrazione per lavoro/pensione né il cuneo: li ho calcolati io qui sopra, altrimenti li conti due volte.']);
   var saldo=rit+acconti-netta+sommaInSaldo+trattamento+altriCrediti-addizionali;
-  var avvisoIrp=avvisoRedditiAlti(complessivo); if(avvisoIrp)checks.push(avvisoIrp);
+  checks.push.apply(checks,avvisiRedditiAlti(complessivo));
   checks.push(['warn','Stima orientativa dell\'IRPEF: non sostituisce il calcolo completo della dichiarazione. In presenza di redditi elevati possono applicarsi limiti o riduzioni alle detrazioni, qui non applicati direttamente: verifica con le istruzioni ufficiali e con il prospetto di liquidazione 730-3. Non è un\'imposta definitiva né un rimborso certo.']);
   var escluse=['acconti futuri da versare per l\'anno prossimo (li calcola il prospetto 730-3)',
     'cedolare secca e imposte sostitutive, se non inserite tra gli altri conguagli',
     'crediti, eccedenze e conguagli non inseriti nei campi qui sopra',
-    'limiti alle detrazioni sopra 75.000 € di reddito complessivo, se applicabili'];
+    'limiti alle detrazioni sopra 75.000 €, riduzione progressiva di alcune detrazioni del 19% sopra 120.000 € e riduzione di 440 euro su specifiche detrazioni sopra 200.000 € di reddito complessivo, se applicabili: l\'app li segnala ma non li calcola'];
   if(mancanti.length)checks.push(['warn','Dati mancanti: '+mancanti.join('; ')+'. Il saldo cambia se li inserisci.']);
   var nomeLavoro=tipo==='pensione'?'Detrazione pensione':(tipo==='dipendente'?'Detrazione lavoro dipendente':'Detrazione lavoro/pensione');
   show('res-irpef','<div>'+(saldo>=0?'💚 Saldo indicativo a rimborso':'🔴 Saldo indicativo a debito')+'</div><div class="big">'+eur(Math.abs(saldo))+'</div>'+
