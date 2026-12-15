@@ -354,7 +354,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <button class="tile wide" data-tool="irpef"><span class="ic">💶</span><span class="tx"><b>Simulatore IRPEF e saldo indicativo</b><span class="desc">Basi separate, componenti incluse ed escluse in chiaro</span><span class="rigo">Prospetto 730-3</span></span></button>
       <div class="tools-head">Prima di iniziare</div>
       <button class="tile" data-tool="obbligo"><span class="ic">❓</span><b>Devo dichiarare?</b><span class="desc">Obbligo e convenienza</span><span class="rigo">Introduzione</span></button>
-      <button class="tile" data-tool="novita"><span class="ic">🆕</span><b>Novità 2027</b><span class="desc">Quanto risparmi vs 2025</span><span class="rigo">Scaglioni e premi</span></button>
+      <button class="tile" data-tool="novita"><span class="ic">🆕</span><b>Novità redditi 2026</b><span class="desc">Quanto risparmi vs 2025, nel 730/2027</span><span class="rigo">Scaglioni e premi</span></button>
       <div class="tools-head">Controlli e confronti</div>
       <button class="tile" data-tool="incrementi"><span class="ic">📈</span><b>Incrementi rinnovi in CU</b><span class="desc">Imposta sostitutiva 5%</span><span class="rigo">Capitolo 1 · CU</span></button>
       <button class="tile" data-tool="maggiorazioni"><span class="ic">🌙</span><b>Notturno, festivo e turni</b><span class="desc">Imposta sostitutiva 15% fino a 1.500 €</span><span class="rigo">Capitolo 1 · CU</span></button>
@@ -465,6 +465,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
           <select id="fam-residenza"><option value="it">In Italia / UE</option><option value="extraue">Fuori UE, residente all'estero</option></select></div>
       </div>
       <div class="doccalc" data-calc="familiari"></div>
+      <div class="note" role="note"><b>⚠ Risultato indicativo:</b> potrebbe non includere tutte le maggiorazioni (in particolare quelle per il coniuge in specifiche fasce di reddito) o condizioni particolari previste dalla normativa. Per determinare la detrazione effettiva, verifica i dati nelle istruzioni ufficiali del modello 730 e nel prospetto di calcolo: non è un importo definitivo.</div>
       <button class="btn" onclick="calcFamiliari()">Controlla i requisiti e calcola</button>
       <div class="result" id="res-familiari"></div>
     </div>
@@ -507,6 +508,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <label for="alt-req">Hai verificato i requisiti e i documenti per questa voce?</label>
       <select id="alt-req"><option value="">Da verificare</option><option value="si">Sì, verificati</option><option value="no">No / requisito mancante</option></select>
       <p class="frame-note" id="alt-req-note"></p>
+      <div class="note cond" id="alt-scolastiche-note" role="note"><b>⚠ Attenzione — non cumulabilità:</b> per lo stesso alunno, la detrazione per le spese di frequenza scolastica non è cumulabile con quella prevista per le erogazioni liberali agli istituti scolastici finalizzate all'ampliamento dell'offerta formativa. Verifica la natura della spesa e scegli il trattamento fiscale applicabile, evitando di detrarre due volte importi riferiti alla stessa situazione. Il tetto di 1.000 € per alunno non è una novità introdotta dal 730/2027.</div>
       <div class="doccalc" data-calc="altre"></div>
       <button class="btn" onclick="calcAltre()">Calcola la stima</button>
       <div class="result" id="res-altre"></div>
@@ -514,7 +516,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
 
     <div class="card calc-tool" id="tool-irpef" data-title="💶 Simulatore IRPEF e saldo indicativo">
       <h3>💶 Simulatore IRPEF e saldo indicativo</h3>
-      <p class="hint">Scaglioni redditi 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre. Le basi sono separate perché non coincidono sempre: l'imposta lorda usa il reddito <b>imponibile</b>, detrazione da lavoro/pensione e ulteriore detrazione del cuneo usano il reddito <b>complessivo</b>, la somma del cuneo usa il reddito da <b>lavoro dipendente</b>. Se coincidono, scrivi lo stesso importo. È un saldo indicativo, non la ricostruzione completa del prospetto 730-3.</p>
+      <p class="hint">Scaglioni redditi 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre. Nel 2026 l'aliquota IRPEF del secondo scaglione è pari al 33%: la dichiarazione 730/2027, relativa ai redditi percepiti nel 2026, tiene conto di questa aliquota nel calcolo dell'imposta dovuta e nel relativo conguaglio. Le basi sono separate perché non coincidono sempre: l'imposta lorda usa il reddito <b>imponibile</b>, detrazione da lavoro/pensione e ulteriore detrazione del cuneo usano il reddito <b>complessivo</b>, la somma del cuneo usa il reddito da <b>lavoro dipendente</b>. Se coincidono, scrivi lo stesso importo. È un saldo indicativo, non la ricostruzione completa del prospetto 730-3.</p>
       <div class="grid2">
         <div><label for="irp-tipo">Tipo di reddito</label>
           <select id="irp-tipo" onchange="syncIrpef()">
@@ -542,6 +544,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
           </select></div>
       </div>
       <div class="doccalc" data-calc="irpef"></div>
+      <div class="note" role="note"><b>⚠ Stima orientativa:</b> questa simulazione non sostituisce il calcolo completo della dichiarazione e non applica direttamente tutti i limiti e le riduzioni delle detrazioni. In presenza di redditi elevati possono applicarsi limiti o riduzioni alle detrazioni: verifica il risultato con le istruzioni ufficiali e con il prospetto di liquidazione del modello 730. Il saldo non è un'imposta definitiva né un rimborso certo.</div>
       <button class="btn" onclick="calcIrpef()">Calcola il saldo indicativo</button>
       <div class="result" id="res-irpef"></div>
     </div>
@@ -569,8 +572,8 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <div class="result" id="res-obbligo"></div>
     </div>
 
-    <div class="card calc-tool" id="tool-novita" data-title="🆕 Simulatore novità 2027">
-      <p class="hint">Confronta le regole dei redditi 2026 con quelle 2025: secondo scaglione IRPEF dal 35% al 33% e premi di produttività con imposta sostitutiva dal 5% all'1% (tetto da 3.000 a 5.000 €).</p>
+    <div class="card calc-tool" id="tool-novita" data-title="🆕 Simulatore novità redditi 2026">
+      <p class="hint">Confronta le regole dei redditi 2026 con quelle 2025: secondo scaglione IRPEF dal 35% al 33% e premi di produttività con imposta sostitutiva dal 5% all'1% (tetto da 3.000 a 5.000 €). Nel 2026 l'aliquota IRPEF del secondo scaglione è pari al 33%: la dichiarazione 730/2027, relativa ai redditi percepiti nel 2026, tiene conto di questa aliquota nel calcolo dell'imposta dovuta e nel relativo conguaglio. Non è una novità che decorre dalla presentazione del 730/2027.</p>
       <div class="grid2">
         <div><label for="nov-reddito">Reddito imponibile 2026 (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="nov-reddito" placeholder="es. 35.000,00"></div>
         <div><label for="nov-premio">Premio di produttività 2026, se lo hai (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="nov-premio" placeholder="0,00"></div>
@@ -814,7 +817,7 @@ footer{color:var(--mut);font-size:11px;padding:6px 2px 2px;line-height:1.4}
       <span class="version-line">Redditi 2026 · dichiarazione 730/2027 · istruzioni 2027 da verificare · ultima revisione fiscale: 15 dicembre 2026</span>
       <h3 style="margin-top:14px">✅ Già incluso in questa versione</h3>
       <ul class="update-list">
-        <li>Scaglioni IRPEF 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre.</li>
+        <li>Scaglioni IRPEF 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre. Nel 2026 l'aliquota IRPEF del secondo scaglione è pari al 33%: la dichiarazione 730/2027, relativa ai redditi percepiti nel 2026, tiene conto di questa aliquota nel calcolo dell'imposta dovuta e nel relativo conguaglio; non è una novità che decorre dalla presentazione del 730/2027.</li>
         <li>Franchigia spese mediche 129,11 € e tetti delle detrazioni al 19%.</li>
         <li>Detrazione per lavoro dipendente/pensione e cuneo fiscale (ulteriore detrazione e somma) nella stima IRPEF.</li>
         <li>Familiari a carico con le regole dal 2025: figli 21–29 anni (oltre solo se disabili), altri familiari solo genitori o nonni conviventi; soglie 2.840,51 €, figli fino a 24 anni 4.000 €.</li>
@@ -1337,6 +1340,7 @@ function calcFamiliari(){
     checks.push(['warn','Attenzione: può restare fiscalmente a carico per altre agevolazioni (es. spese mediche sostenute per lui/lei), anche senza detrazione per carichi.']);
   checks.push(['warn','Essere fiscalmente a carico non implica automaticamente il diritto a ogni detrazione: ogni agevolazione ha le sue condizioni (età, convivenza, residenza, ripartizione tra genitori, mesi effettivi).']);
   var avvisoFam=avvisoRedditiAlti(mio); if(avvisoFam)checks.push(avvisoFam);
+  if(detr>0)checks.push(['warn','Risultato indicativo: potrebbe non includere tutte le maggiorazioni (in particolare quelle per il coniuge in specifiche fasce di reddito) o condizioni particolari previste dalla normativa. Per la detrazione effettiva verifica istruzioni ufficiali del 730 e prospetto di calcolo: non è un importo definitivo.']);
   var righe='<table><tr><td>Reddito del familiare</td><td>'+eur(reddito)+'</td></tr>'+
     '<tr><td>Soglia per essere a carico</td><td>'+eur(soglia)+'</td></tr>'+
     (aCarico?'<tr><td>Margine residuo sotto la soglia</td><td>'+eur(soglia-reddito)+'</td></tr>'
@@ -1362,7 +1366,7 @@ var ALT_REQ_NOTE={
  trasporto:'Requisiti: abbonamento intestato a te o a un familiare a carico, pagamento tracciato, titolo di viaggio conservato.',
  mutuo:'Requisiti: mutuo per l\'acquisto dell\'abitazione principale, interessi certificati dalla banca, immobile adibito ad abitazione principale entro i termini previsti.',
  veterinarie:'Requisiti: animali da compagnia legalmente detenuti, fatture/ricevute e pagamento tracciato.',
- scolastiche:'Requisiti: spese per alunno fiscalmente a carico (o per te), ricevute della scuola e pagamento tracciato.',
+ scolastiche:'Requisiti: spese per alunno fiscalmente a carico (o per te), ricevute della scuola e pagamento tracciato. Non cumulabile, per lo stesso alunno, con la detrazione per erogazioni liberali agli istituti scolastici per l\'ampliamento dell\'offerta formativa (vedi avviso qui sotto).',
  assicurazione:'Requisiti: premi per polizze vita/infortuni rientranti nelle condizioni di legge, certificazione dell\'assicurazione e pagamento tracciato.',
  nonauto:'Requisiti: polizza per il rischio di non autosufficienza con le caratteristiche previste dalla legge, certificazione e pagamento tracciato.',
  disabilita:'Requisiti: polizza a tutela di persona con disabilità grave accertata, certificazione e pagamento tracciato.',
@@ -1393,6 +1397,7 @@ function syncAltre(mantieni){
     ?'Il tuo reddito complessivo 2026 (€) — requisito: non oltre 40.000 €'
     :'Il tuo reddito complessivo 2026 (€) — facoltativo, per l\'avviso sui limiti alle detrazioni sopra 75.000 €';
   document.getElementById('alt-req-note').textContent=ALT_REQ_NOTE[t]||'';
+  document.getElementById('alt-scolastiche-note').classList.toggle('on',t==='scolastiche');
   if(perPersona)renderBeneficiari();
   if(!mantieni)document.getElementById('alt-req').value='';
   associaEtichette();
@@ -1458,6 +1463,7 @@ function calcAltre(){
   /* Per l'assistenza sopra 75.000 euro vale gia il blocco dei 40.000: l'avviso
      sui limiti alle detrazioni serve per le altre voci. */
   if(tipo!=='assistenza'){var avvisoAlt=avvisoRedditiAlti(redditoAlt); if(avvisoAlt)checks.push(avvisoAlt);}
+  if(tipo==='scolastiche')checks.push(['warn','Non cumulabilità: per lo stesso alunno questa detrazione non è cumulabile con quella per le erogazioni liberali agli istituti scolastici finalizzate all\'ampliamento dell\'offerta formativa. Verifica la natura della spesa e scegli un solo trattamento, senza detrarre due volte la stessa situazione.']);
   var righe=spese.map(function(v,i){
     return '<tr><td>'+etichette[i]+' — spesa / ammessa (tetto '+eur(tetto)+')</td><td>'+eur(v)+' / '+eur(ammesse[i])+'</td></tr>';
   }).join('');
@@ -1560,6 +1566,7 @@ function calcIrpef(){
   if(altre>0)checks.push(['warn','Nelle «Altre detrazioni» non deve esserci la detrazione per lavoro/pensione né il cuneo: li ho calcolati io qui sopra, altrimenti li conti due volte.']);
   var saldo=rit+acconti-netta+sommaInSaldo+trattamento+altriCrediti-addizionali;
   var avvisoIrp=avvisoRedditiAlti(complessivo); if(avvisoIrp)checks.push(avvisoIrp);
+  checks.push(['warn','Stima orientativa dell\'IRPEF: non sostituisce il calcolo completo della dichiarazione. In presenza di redditi elevati possono applicarsi limiti o riduzioni alle detrazioni, qui non applicati direttamente: verifica con le istruzioni ufficiali e con il prospetto di liquidazione 730-3. Non è un\'imposta definitiva né un rimborso certo.']);
   var escluse=['acconti futuri da versare per l\'anno prossimo (li calcola il prospetto 730-3)',
     'cedolare secca e imposte sostitutive, se non inserite tra gli altri conguagli',
     'crediti, eccedenze e conguagli non inseriti nei campi qui sopra',
@@ -2771,7 +2778,7 @@ var PROFILI={
   ['Ricontrollo e invio','Checklist, IBAN o sostituto corretti, poi invia.','✅ Apri la checklist','tab','checklist']]},
  famiglia:{nome:'👨‍👩‍👧 Famiglia con figli',desc:'Figli, scuola, casa',passi:[
   ['Familiari a carico','Soglie 2.840,51 € (figli fino a 24 anni: 4.000 €) e ripartizione tra genitori. Sotto i 21 anni c\'è l\'Assegno Unico INPS; da 21 a 29 anni detrazione nel 730, dai 30 solo per figli disabili; altri familiari solo genitori o nonni conviventi.','👨‍👩‍👧 Verifica i familiari','tool','familiari'],
-  ['Spese scolastiche e sport','Scuola fino a 1.000 € per alunno al 19%; controlla anche trasporti e assicurazioni.','🧾 Calcola le altre detrazioni','tool','altre'],
+  ['Spese scolastiche e sport','Scuola fino a 1.000 € per alunno al 19% (tetto non nuovo col 730/2027); per lo stesso alunno non è cumulabile con la detrazione per erogazioni liberali alla scuola per l\'ampliamento dell\'offerta formativa. Controlla anche trasporti e assicurazioni.','🧾 Calcola le altre detrazioni','tool','altre'],
   ['Spese mediche di tutti','Anche quelle dei familiari a carico entrano nel rigo E1.','🩺 Calcola le spese mediche','tool','mediche'],
   ['Casa: affitto o mutuo','Detrazione affitto oppure interessi mutuo prima casa fino a 4.000 €.','🏠 Controlla l\'affitto','tool','affitto'],
   ['Numero finale','Somma le detrazioni e stima il saldo indicativo, occhio alla capienza fiscale.','💶 Stima il conguaglio','tool','irpef'],
@@ -3173,7 +3180,7 @@ function testoRiepilogoFinale(){
   righe.push('RISULTATI DEI CALCOLI');
   var nomi={'res-mediche':'Spese mediche','res-affitto':'Affitto','res-familiari':'Familiari a carico',
     'res-altre':'Altre detrazioni 19%','res-irpef':'Simulatore IRPEF e saldo indicativo','res-cifre':'Controllo cifre',
-    'res-obbligo':'Obbligo e convenienza','res-novita':'Novita 2027','res-incrementi':'Incrementi da rinnovi in CU (sostitutiva 5%)','res-maggiorazioni':'Maggiorazioni notturno/festivo/turni in CU (sostitutiva 15%)','res-sostitutive':'Premi di produttivita in CU (sostitutiva 1%)',
+    'res-obbligo':'Obbligo e convenienza','res-novita':'Novita redditi 2026','res-incrementi':'Incrementi da rinnovi in CU (sostitutiva 5%)','res-maggiorazioni':'Maggiorazioni notturno/festivo/turni in CU (sostitutiva 15%)','res-sostitutive':'Premi di produttivita in CU (sostitutiva 1%)',
     'res-aggiuntive':'Spese aggiuntive','res-confronto':'Confronto prima/dopo','res-giorni':'Giorni e detrazione',
     'res-addizionali':'Addizionali','res-donazioni':'Donazioni','res-trattamento':'Trattamento integrativo',
     'res-permille':'8, 5 e 2 per mille','res-correzione':'Correzione a favore','res-ravvedimento':'Ravvedimento operoso'};
@@ -3290,8 +3297,8 @@ var CHAPTERS=[
   'Documenti da preparare prima di aprire il precompilato: CU, codice fiscale, SPID o CIE, IBAN e ricevute delle spese. Dieci minuti di preparazione evitano di bloccarsi a metà.',
   '🧭 Inizia dal percorso guidato','tool','guidata','❓ Devo dichiarare? Obbligo e convenienza','tool','obbligo'],
  ['Aggiornamenti 2027','Cosa cambia per i redditi 2026',
-  'Le novità che contano per questa dichiarazione: scaglioni IRPEF 2026, soglie e tetti aggiornati, e cosa ricontrollare quando escono le istruzioni ufficiali del 730/2027.',
-  '🔄 Apri Aggiornamenti 2027','tool','aggiornamenti','🆕 Simulatore novità 2027','tool','novita'],
+  'Le novità che contano per questa dichiarazione: scaglioni IRPEF per i redditi 2026 (secondo scaglione al 33%, conguagliato col 730/2027), soglie e tetti aggiornati, e cosa ricontrollare quando escono le istruzioni ufficiali del 730/2027.',
+  '🔄 Apri Aggiornamenti 2027','tool','aggiornamenti','🆕 Simulatore novità redditi 2026','tool','novita'],
  ['Capitolo 1','La busta paga del Fisco: leggere la CU',
   'La Certificazione Unica riga per riga: redditi, giorni di lavoro, ritenute e imposte sostitutive 2026 (incrementi da rinnovi 5%, maggiorazioni notturno/festivo/turni 15% fino a 1.500 €, premi di produttività 1% fino a 5.000 €), ciascuna col suo strumento e i suoi requisiti espliciti. Se hai cambiato lavoro, servono tutte le CU, anche quella della NASpI.',
   '📎 Archivio documenti (CU)','tab','documenti','🏆 Imposte sostitutive in CU: 5%, 15%, 1% (tre strumenti in Calcola)','tool','sostitutive'],
