@@ -1077,6 +1077,29 @@ body.documenti-open .hero{display:none}
   #tab-documenti .doc-panel.on{display:block;overflow:visible}
   #doc-list,#scan-doc-list,#fig-rows,#doc-stato,#res-cifre{overflow:visible}
 }
+
+/* ===== Documenti: niente riquadri sovrapposti =====
+   I passi del Controllo cifre (e i blocchi dell'Archivio) non si
+   restringono mai sotto il loro contenuto: prima, quando comparivano
+   esiti e risultato, i riquadri si schiacciavano e il testo sporgeva
+   sopra quello sotto. Ora ogni riquadro tiene la sua altezza naturale
+   e, solo se il totale supera lo schermo, scorre il pannello dentro
+   la pagina: titolo e schede in alto restano sempre visibili e
+   nessun testo copre l'altro. A riposo sta tutto in una schermata. */
+#tab-documenti .doc-panel.on{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#tab-documenti .doc-panel>*{flex:none}
+#doc-list{flex:1 1 auto;min-height:96px}
+#doc-stato{overflow:visible}
+#panel-cifre .scan-step,#panel-cifre .scan-step:last-child{flex:none}
+.scan-step>*{flex:none}
+#scan-doc-list,#fig-rows{overflow:visible}
+#res-cifre{overflow:visible}
+.figrow{align-items:start}
+.figrow .esito{line-height:1.4}
+@media print{
+  #tab-documenti .doc-panel.on{overflow:visible}
+  #doc-list{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -4397,6 +4420,9 @@ function controllaCifre(automatico){
   else if(ko)msg='<div>Congruenza documenti / 730</div><div class="big" style="color:var(--bad)">'+ko+' discrepanz'+(ko===1?'a':'e')+' da correggere</div><p>'+ok+' righi coincidono'+(vuote?', '+vuote+' in attesa di una delle due scansioni':'')+'. Correggi i righi segnalati in rosso nel 730, o completa i documenti mancanti, e ricontrolla.</p>';
   else msg='<div>Congruenza documenti / 730</div><div class="big">✅ Documenti e 730 coincidono</div><p>'+ok+' righi confrontati: le cifre dei documenti sono riportate correttamente nel 730'+(vuote?' ('+vuote+' in attesa di una delle due scansioni)':'')+'.</p>';
   show('res-cifre',msg+'<p><b>✓ Controllo eseguito sulle cifre lette dalle scansioni e confermate da te.</b></p>'+refHtml('Quadro C ed E','Capitolo 3 — I 5 errori del precompilato · Capitolo 11 — Checklist'));
+  /* Premendo il pulsante, il risultato si porta in vista dentro il
+     pannello (che scorre solo lui): niente resta coperto o fuori. */
+  if(!automatico)box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 /* ---- lettura di un file scansionato (foto, PDF, testo) ---- */
