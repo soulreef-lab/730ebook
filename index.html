@@ -1100,6 +1100,66 @@ body.documenti-open .hero{display:none}
   #tab-documenti .doc-panel.on{overflow:visible}
   #doc-list{min-height:0}
 }
+
+/* ===== Controllo cifre: tutto in una schermata, senza sovrapposizioni =====
+   I passi 1 e 2 stanno affiancati, il passo 3 occupa l'altezza che
+   resta: a riposo si vede tutto senza scorrere la pagina. Se compaiono
+   documenti scansionati, esiti o risultato, scorrono solo le loro liste
+   dentro i riquadri (mai il pannello, mai testi sopra altri testi):
+   titolo, schede in alto e pulsante di controllo restano sempre visibili. */
+body.documenti-open .wrap{padding-top:8px}
+#tab-documenti #panel-cifre.on{overflow:hidden;padding:9px 11px}
+#tab-documenti #panel-cifre h3{font-size:14.5px;margin:0 0 2px}
+#tab-documenti #panel-cifre .hint{font-size:11px;line-height:1.3;margin:0 0 6px}
+.scan-duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px;min-height:0}
+#panel-cifre .scan-duo .scan-step{margin:0;padding:7px 8px;min-width:0}
+#panel-cifre>.scan-step:last-child{flex:1 1 auto;min-height:0;overflow:hidden;
+  margin:0;padding:7px 9px}
+.scan-step>h4{font-size:13.5px;margin:0 0 2px}
+.scan-step>p{font-size:11px;line-height:1.3;margin:0 0 6px}
+.scan-duo .scan-actions{margin-top:auto}
+.scan-duo .scan-actions.due{grid-template-columns:1fr}
+.scan-duo .scan-actions .btn{min-height:40px;padding:6px 4px;font-size:12px}
+.scan-duo .scan-stato{font-size:11.5px;max-height:4.4em;overflow-y:auto;
+  -webkit-overflow-scrolling:touch}
+#scan-doc-list{max-height:16dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fig-head-row{margin:0 0 2px;font-size:10px}
+.fig-head-row span{white-space:nowrap}
+.fig-head-row,.figrow{grid-template-columns:minmax(0,1.85fr) minmax(0,.85fr) minmax(0,.85fr) 34px}
+#fig-rows{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:3px}
+.figrow{flex:none;padding:3px 7px;margin:0 0 auto}
+.figrow input,.fig-del{min-height:34px}
+.figrow .esito{font-size:11.5px;line-height:1.35;margin-top:4px}
+#panel-cifre .scan-step>.btn{min-height:42px;padding:8px 12px;margin-top:6px}
+#res-cifre{flex:0 1 auto;min-height:0;max-height:19dvh;overflow-y:auto;font-size:12px;
+  margin-top:6px;padding:8px 10px;-webkit-overflow-scrolling:touch}
+#res-cifre .big{font-size:18px}
+.scan-manuale{flex:0 1 auto;min-height:27px;overflow-y:auto;margin-top:4px;
+  -webkit-overflow-scrolling:touch}
+/* Col risultato in vista le descrizioni hanno già fatto il loro lavoro:
+   spariscono e i righi con gli esiti prendono lo spazio, sempre in
+   una schermata sola. */
+#tab-documenti #panel-cifre:has(#res-cifre.show) .hint,
+#panel-cifre:has(#res-cifre.show) .scan-duo .scan-step>p,
+#panel-cifre:has(#res-cifre.show)>.scan-step>p{display:none}
+.scan-manuale summary{padding:3px 0;font-size:12.5px}
+@media(max-height:760px){
+  .scan-duo .scan-step>p{display:none}
+}
+@media(max-height:640px){
+  #tab-documenti #panel-cifre.on{padding:7px 10px}
+  #tab-documenti #panel-cifre h3{font-size:14px}
+  #tab-documenti #panel-cifre .hint{font-size:10.5px;margin-bottom:5px}
+  .scan-duo .scan-actions .btn{min-height:38px}
+  .figrow input,.fig-del{min-height:32px}
+  #panel-cifre .scan-step>.btn{min-height:40px}
+}
+@media print{
+  #tab-documenti #panel-cifre.on{overflow:visible}
+  #panel-cifre>.scan-step:last-child{overflow:visible}
+  #scan-doc-list,#fig-rows,#res-cifre,.scan-manuale{max-height:none;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -1787,33 +1847,35 @@ body.documenti-open .hero{display:none}
 
     <div class="card doc-panel" id="panel-cifre">
       <h3>🔎 Controllo automatico: documenti vs 730</h3>
-      <p class="hint">Scansiona pagine del 730 e documenti: leggo righi e importi sul telefono e controllo la congruenza. Lettura incerta? Confermi toccando l'importo giusto. Foto sul telefono; prima lettura con internet (OCR).</p>
+      <p class="hint">Scansiona 730 e documenti: leggo righi e importi sul telefono e controllo la congruenza. Lettura incerta? Tocca l'importo giusto. Prima lettura OCR con internet.</p>
 
+      <div class="scan-duo">
       <div class="scan-step">
-        <h4>1 · Pagine del 730 compilato</h4>
-        <p>Foto o PDF, anche più pagine: cerco codice del rigo (C1, E1, E71…) e importo, dritto e con buona luce.</p>
+        <h4>1 · Pagine del 730</h4>
+        <p>Foto o PDF del 730 compilato, anche più pagine: cerco rigo (C1, E1, E71…) e importo.</p>
         <div class="scan-actions una">
           <input type="file" id="scan-730-file" class="file-hidden" accept="image/*,application/pdf,.txt" multiple onchange="scansiona730(event)">
-          <label class="btn" for="scan-730-file">📷 Scansiona le pagine del 730</label>
+          <label class="btn" for="scan-730-file">📷 Scansiona il 730</label>
         </div>
         <p class="scan-stato" id="scan-730-stato" aria-live="polite"></p>
       </div>
 
       <div class="scan-step">
-        <h4>2 · Documenti corrispondenti</h4>
-        <p>CU, scontrini, fatture, affitto… anche tanti insieme: sommo per rigo (scontrini in E1), tocca l'importo giusto.</p>
+        <h4>2 · Documenti</h4>
+        <p>CU, scontrini, fatture, affitto… anche tanti insieme: sommo per rigo (scontrini in E1).</p>
         <div class="scan-actions due">
           <input type="file" id="scan-doc-file" class="file-hidden" accept="image/*,application/pdf,.txt" multiple onchange="scansionaDocumenti(event)">
-          <label class="btn" for="scan-doc-file">Scansiona i documenti</label>
-          <button type="button" class="btn secondary" onclick="scansionaArchivio()">Usa quelli in Archivio</button>
+          <label class="btn" for="scan-doc-file">Scansiona documenti</label>
+          <button type="button" class="btn secondary" onclick="scansionaArchivio()">Usa l'Archivio</button>
         </div>
         <p class="scan-stato" id="scan-doc-stato" aria-live="polite"></p>
         <div id="scan-doc-list"></div>
       </div>
+      </div>
 
       <div class="scan-step">
         <h4>3 · Congruenza automatica</h4>
-        <p>Documento contro 730, rigo per rigo, aggiornata da sola; arrotondamento all'euro, pochi centesimi non sono un errore.</p>
+        <p>Documento contro 730, rigo per rigo; pochi centesimi non sono un errore.</p>
         <div class="fig-head-row" aria-hidden="true"><span>Rigo</span><span>Documenti €</span><span>Nel 730 €</span><span></span></div>
         <div id="fig-rows"></div>
         <button class="btn" onclick="controllaCifre()">Controlla la congruenza</button>
