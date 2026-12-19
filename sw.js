@@ -3,7 +3,7 @@
    offline ricadi sulla copia in cache). Altri file (manifest, icone):
    cache-first. All'attivazione le cache delle versioni precedenti
    vengono cancellate. */
-const C = '730-2026.12.19-3';
+const C = '730-2026.12.19-4';
 const CORE = ['./', './index.html', './730-in-2-ore-app.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-180.png'];
 
@@ -38,8 +38,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(e.request)
         .then(r => {
-          const copia = r.clone();
-          caches.open(C).then(c => c.put(e.request, copia)).catch(() => {});
+          if (r.ok) {
+            const copia = r.clone();
+            const chiave = new URL(e.request.url); chiave.search = '';
+            caches.open(C).then(c => c.put(chiave.href, copia)).catch(() => {});
+          }
           return r;
         })
         .catch(() => caches.match(e.request, { ignoreSearch: true })
@@ -50,9 +53,12 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
-      const copia = resp.clone();
-      caches.open(C).then(c => c.put(e.request, copia)).catch(() => {});
+    caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(resp => {
+      if (resp.ok) {
+        const copia = resp.clone();
+        const chiave = new URL(e.request.url); chiave.search = '';
+        caches.open(C).then(c => c.put(chiave.href, copia)).catch(() => {});
+      }
       return resp;
     }))
   );
