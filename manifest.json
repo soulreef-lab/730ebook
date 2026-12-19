@@ -1,0 +1,31 @@
+{
+  "background_color": "#f4f8f5",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "description": "Calcolatori, checklist e controlli guidati per preparare il 730/2027 (redditi 2026). I dati restano sul dispositivo.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "lang": "it",
+  "name": "Il 730 da solo in 2 ore — App compagna",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "730 in 2 Ore",
+  "start_url": "./",
+  "theme_color": "#0b7a3e"
+}
